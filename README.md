@@ -58,6 +58,19 @@ These are not the companies' own questions, and no company listed here is connec
 
 Want to know what another company asks? Say `what practical rounds does Canva run?` It answers offline from our research into 189 rounds at 52 companies.
 
+## Got stuck in a round?
+
+<a href="https://thita.ai/?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp"><img src="https://raw.githubusercontent.com/thita-ai/interview-mcp/main/docs/thita.png" width="100%" alt="thita.ai. These rounds show you where you get stuck. Thita helps you fix it. Learn, practice, interview, apply. Start free at thita.ai."></a>
+
+Now you know what to work on. **[Thita.ai](https://thita.ai/?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp)** is where you work on it, before the real interview.
+
+- **Learn** from courses built from what companies ask: [AI engineering](https://thita.ai/ai-engineering?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp), the [AI coding round](https://thita.ai/ai-coding-round?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp), [coding patterns](https://thita.ai/dsa-patterns?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp), [system design](https://thita.ai/system-design?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp) and more. A coach explains each lesson, and stops when you ask why.
+- **Practice** on [online assessments](https://thita.ai/practice/oa?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp) against the clock, [take-homes modeled on 170 companies](https://thita.ai/take-home-assignments?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp) with worked solutions, and coding questions that came up in real interviews.
+- **Interview** [out loud with an AI interviewer](https://thita.ai/ai-interview?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp): AI rounds, coding, system design or behavioral. You get a report on what to fix.
+- **Apply** knowing [what your company asks](https://thita.ai/company-wise-kit?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp), [whether it allows AI](https://thita.ai/ai-in-interviews?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp) and [who is hiring](https://thita.ai/jobs?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp).
+
+<h3 align="center"><a href="https://thita.ai/?utm_source=github&utm_medium=readme&utm_campaign=interview-mcp">Start free on thita.ai →</a></h3>
+
 ## How a round goes
 
 1. **Start.** You get a new folder with the code, and your AI shows you the brief. The clock starts once everything is installed.
@@ -136,21 +149,6 @@ There's no account and no tracking, and the server has no code that talks to the
 - **Your AI** sends what it reads to its own provider, as it always does.
 - **Starting a round** downloads what it needs, such as Django, from the Python package index.
 - **The result link** is only printed. You choose whether to open it. The result sits after the `#`, which browsers don't send to a server. It holds counts and scores, never your code or your chat.
-
-## Made by Thita.ai
-
-<a href="https://thita.ai"><img src="https://raw.githubusercontent.com/thita-ai/interview-mcp/main/docs/thita.png" width="100%" alt="thita.ai. AI interview prep, from first lesson to final round. Learn, practice, interview, apply."></a>
-
-[Thita](https://thita.ai) is one place to get ready for software interviews. You learn it, practice it, say it out loud, then apply.
-
-| | |
-|---|---|
-| **Learn** | 626 lessons in coding patterns, system design, core computer science and AI, with a coach that talks, draws and stops when you ask why |
-| **Practice** | 410 coding problems with hidden tests, and [take-homes for 170 companies](https://thita.ai/take-home-assignments), each worked through |
-| **Interview** | [Mock interviews](https://thita.ai/ai-interview) you speak in, with a report afterwards |
-| **Apply** | [Company kits](https://thita.ai/company-wise-kit), [what each company says about using AI](https://thita.ai/ai-in-interviews) and [open startup roles](https://thita.ai/jobs) |
-
-These rounds are free and work without a Thita account. If they help, [start free on thita.ai](https://thita.ai).
 
 ## Questions
 
