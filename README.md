@@ -1,7 +1,27 @@
 <!-- mcp-name: io.github.thita-ai/interview-mcp -->
-# Thita interview rounds
+<p align="center">
+  <a href="https://thita.ai"><img src="https://raw.githubusercontent.com/thita-ai/interview-mcp/main/docs/banner.png" width="100%" alt="thita.ai. Interview rounds in your own editor. Your AI only helps as much as the company allows: explain only, chat helper, full agent or interviewer. 12 free rounds, timed and scored, no account."></a>
+</p>
 
-**Practice real-format interview rounds in your own editor. Your AI only helps as much as the company allows.**
+<h1 align="center">Thita interview rounds</h1>
+
+<p align="center"><b>Practice real-format interview rounds in your own editor.<br>Your AI only helps as much as the company allows.</b></p>
+
+<p align="center">
+  <a href="https://github.com/thita-ai/interview-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL_v3-0a3323?style=flat-square&labelColor=839958" alt="License: AGPL v3"></a>
+  <img src="https://img.shields.io/badge/python-3.12%2B-0a3323?style=flat-square&labelColor=839958" alt="Python 3.12 or later">
+  <img src="https://img.shields.io/badge/MCP-server-0a3323?style=flat-square&labelColor=839958" alt="MCP server">
+  <img src="https://img.shields.io/badge/rounds-12_free-0a3323?style=flat-square&labelColor=839958" alt="12 free rounds">
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#the-rounds">The rounds</a> ·
+  <a href="#what-your-ai-may-do">AI rules</a> ·
+  <a href="#how-youre-scored">Scoring</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="https://thita.ai">thita.ai</a>
+</p>
 
 ```bash
 claude mcp add --scope user thita -- uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp
@@ -19,7 +39,7 @@ No account. No API key. Nothing leaves your computer except what your own AI alr
 
 ## The rounds
 
-| Round | Modelled on | You | Time | Your AI |
+| Round | Modeled on | You | Time | Your AI |
 |---|---|---|---|---|
 | Repair the movie reviews API | Amazon | Fix bugs | 60 min | Explain only |
 | LRU cache in four parts | LinkedIn | Build, in 4 parts | 60 min | Chat helper |
@@ -117,6 +137,21 @@ There's no account and no tracking, and the server has no code that talks to the
 - **Starting a round** downloads what it needs, such as Django, from the Python package index.
 - **The result link** is only printed. You choose whether to open it. The result sits after the `#`, which browsers don't send to a server. It holds counts and scores, never your code or your chat.
 
+## Made by Thita.ai
+
+<a href="https://thita.ai"><img src="https://raw.githubusercontent.com/thita-ai/interview-mcp/main/docs/thita.png" width="100%" alt="thita.ai. AI interview prep, from first lesson to final round. Learn, practice, interview, apply."></a>
+
+[Thita](https://thita.ai) is one place to get ready for software interviews. You learn it, practice it, say it out loud, then apply.
+
+| | |
+|---|---|
+| **Learn** | 626 lessons in coding patterns, system design, core computer science and AI, with a coach that talks, draws and stops when you ask why |
+| **Practice** | 410 coding problems with hidden tests, and [take-homes for 170 companies](https://thita.ai/take-home-assignments), each worked through |
+| **Interview** | [Mock interviews](https://thita.ai/ai-interview) you speak in, with a report afterwards |
+| **Apply** | [Company kits](https://thita.ai/company-wise-kit), [what each company says about using AI](https://thita.ai/ai-in-interviews) and [open startup roles](https://thita.ai/jobs) |
+
+These rounds are free and work without a Thita account. If they help, [start free on thita.ai](https://thita.ai).
+
 ## Questions
 
 **Will I get this question at Amazon?** No. You'll get practice at the same kind of round.
@@ -141,4 +176,4 @@ Write your own code and wording. Please never copy a live assessment. [CONTRIBUT
 
 ---
 
-The tool is [AGPL v3](https://github.com/thita-ai/interview-mcp/blob/main/LICENSE). The code you're given at the start of a round is MIT, and what you write is yours, so you can post your solution anywhere. [More on licences](https://github.com/thita-ai/interview-mcp/blob/main/LICENSING.md). Made by [Thita](https://thita.ai), where the courses, mock interviews and company guides live. This works without it.
+The tool is [AGPL v3](https://github.com/thita-ai/interview-mcp/blob/main/LICENSE). The code you're given at the start of a round is MIT, and what you write is yours, so you can post your solution anywhere. [More on licenses](https://github.com/thita-ai/interview-mcp/blob/main/LICENSING.md). The Thita name and logo aren't part of either license.
