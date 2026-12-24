@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.thita-ai/interview-mcp",
+  "title": "Thita interview rounds",
+  "description": "Timed coding interview rounds in your editor. Your AI helps only as much as the company allows.",
+  "websiteUrl": "https://thita.ai/interview-rounds",
+  "repository": {
+    "url": "https://github.com/thita-ai/interview-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "thita-interview-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

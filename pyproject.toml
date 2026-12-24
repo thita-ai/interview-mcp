@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "thita-mcp"
+name = "thita-interview-mcp"
 version = "0.1.0"
 description = "Timed coding interview rounds in your own editor, with your own AI held to the help each company allows"
 readme = "README.md"
@@ -15,9 +15,13 @@ keywords = ["mcp", "interview", "coding-interview", "debugging", "claude-code", 
 dependencies = ["mcp>=1.9,<2"]
 
 [project.urls]
-Homepage = "https://thita.ai"
+Homepage = "https://thita.ai/interview-rounds"
+Repository = "https://github.com/thita-ai/interview-mcp"
+Issues = "https://github.com/thita-ai/interview-mcp/issues"
 
 [project.scripts]
+thita-interview-mcp = "thita_mcp.server:main"
+# The first name. Setups that install from GitHub still call it.
 thita-mcp = "thita_mcp.server:main"
 
 [tool.hatch.build.targets.wheel]

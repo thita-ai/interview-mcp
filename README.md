@@ -24,7 +24,7 @@
 </p>
 
 ```bash
-claude mcp add --scope user thita -- uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp
+claude mcp add --scope user thita -- uvx thita-interview-mcp
 ```
 
 Then tell your AI: `Start the Amazon round in ~/thita-round`
@@ -118,12 +118,12 @@ This is practice feedback, not a company's score. The questions come from [publi
 
 ## Install
 
-You need Python 3.12 or later, git and [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs from this repository. It isn't on PyPI, so don't install a package called `thita-mcp` from there.
+You need Python 3.12 or later, git and [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs [`thita-interview-mcp`](https://pypi.org/project/thita-interview-mcp/) from PyPI. We don't publish a package called `thita-mcp`, so don't install one.
 
 **Claude Code** is what we test with.
 
 ```bash
-claude mcp add --scope user thita -- uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp
+claude mcp add --scope user thita -- uvx thita-interview-mcp
 ```
 
 Keep `--scope user`, or the new chat in your round folder won't have it.
@@ -131,10 +131,10 @@ Keep `--scope user`, or the new chat in your round folder won't have it.
 **Cursor**, in `~/.cursor/mcp.json`:
 
 ```json
-{ "mcpServers": { "thita": { "command": "uvx", "args": ["--from", "git+https://github.com/thita-ai/interview-mcp", "thita-mcp"] } } }
+{ "mcpServers": { "thita": { "command": "uvx", "args": ["thita-interview-mcp"] } } }
 ```
 
-**VS Code with Copilot**, or any other editor that supports MCP: add `uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp` as a local (stdio) server.
+**VS Code with Copilot**, or any other editor that supports MCP: add `uvx thita-interview-mcp` as a local (stdio) server.
 
 We haven't tested Cursor or VS Code ourselves yet. If you try one, [tell us how it went](https://github.com/thita-ai/interview-mcp/issues).
 
