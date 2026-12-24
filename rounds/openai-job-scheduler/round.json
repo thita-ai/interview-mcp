@@ -1,0 +1,64 @@
+{
+ "id": "openai-job-scheduler",
+ "company": "OpenAI",
+ "title": "Job scheduler from bug reports",
+ "label": "Asked at OpenAI",
+ "kind": "debug",
+ "runner": "pytest",
+ "minutes": 60,
+ "level": "interviewer",
+ "parts": 2,
+ "failing_at_start": 0,
+ "real_round": "One candidate reports a debugging round on an existing Python job scheduler with user-style bug reports: find the causes, write tests and fix them, then a second report about async jobs. Few details are public, so the code, the reports and the number of bugs are our own.",
+ "sources": [],
+ "areas": [
+  {
+   "name": "Report 1: the export",
+   "part": 1,
+   "tests": ["TestRetries"],
+   "where": "scheduler/worker.py",
+   "cause": "After a run, only repeating jobs were put back in the queue. A one-off job waiting for a retry stayed pending in the store and nothing ever looked at it again.",
+   "fix": "Put every job that is still pending back in the queue, at its retry time."
+  },
+  {
+   "name": "Report 2: the invoices",
+   "part": 1,
+   "tests": ["TestOrder"],
+   "where": "scheduler/queue.py",
+   "cause": "The last tie-break compared ids as text, so job-10 sorts before job-2.",
+   "fix": "Break ties on the order of submission, as a number."
+  },
+  {
+   "name": "Report 3: the sync",
+   "part": 1,
+   "tests": ["TestHourly"],
+   "where": "scheduler/recurrence.py",
+   "cause": "The next run was counted from when the last one ended, so every run added its own length.",
+   "fix": "Step from the slot, and jump to the first slot after now. Adding one interval to the old slot would replay every missed one."
+  },
+  {
+   "name": "Report 4: the digest",
+   "part": 1,
+   "tests": ["TestDaily"],
+   "where": "scheduler/recurrence.py",
+   "cause": "The next day was 24 hours later in UTC, which is a different wall-clock time once the offset changes.",
+   "fix": "Take the next calendar date in the job's zone and build the time again from daily_at. Carrying the last run's hour forward keeps a skipped hour for ever."
+  },
+  {
+   "name": "Report 5: the re-index",
+   "part": 1,
+   "tests": ["TestCancel"],
+   "where": "scheduler/worker.py",
+   "cause": "The worker held a copy taken before the run and saved it afterwards, writing over the cancel.",
+   "fix": "Read the job again after the handler and respect a cancel before deciding what happens next."
+  },
+  {
+   "name": "Report 6: the webhooks",
+   "part": 2,
+   "tests": ["TestWebhooks"],
+   "where": "scheduler/worker.py and scheduler/registry.py",
+   "cause": "Calling an async handler only makes a coroutine. Nobody awaited it, so nothing ran and nothing could fail.",
+   "fix": "Look at what the call returned and await it if it can be awaited. Checking the registered function fails, because the registry wraps every handler in an ordinary one."
+  }
+ ]
+}

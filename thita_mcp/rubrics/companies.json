@@ -1,0 +1,30 @@
+{
+ "Atlassian": {
+  "source": "https://dam-cdn.atl.orangelogic.com/CDNLink/AT12O7ZK.pdf",
+  "points": {"reviewed": 3, "caught": 2, "assumption": 2},
+  "looks_for": [
+   {"says": "Knows when and how to use AI, and when it gets in the way", "checks": ["scoped", "order", "handed_over"]},
+   {"says": "Treats what the AI writes as a first draft and checks it", "checks": ["reviewed", "caught", "verified", "edge"]},
+   {"says": "Asks questions and states assumptions, because the task is left a little unclear on purpose", "checks": ["assumption", "context"]},
+   {"says": "Talks through the goal and the reasons for an approach", "checks": ["own_idea", "reason", "explains"]}
+  ]
+ },
+ "Coinbase": {
+  "source": "https://www.coinbase.com/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding",
+  "points": {"caught": 2, "reason": 2},
+  "looks_for": [
+   {"says": "Uses AI for the right parts of the work", "checks": ["scoped", "context", "order"]},
+   {"says": "Knows when AI isn't the answer, and keeps their own judgment", "checks": ["own_idea", "reason", "handed_over"]},
+   {"says": "Catches what the AI gets wrong and understands what they accept", "checks": ["reviewed", "caught", "verified", "explains"]}
+  ]
+ },
+ "DoorDash": {
+  "source": "https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/",
+  "points": {"order": 2, "tradeoff": 2},
+  "looks_for": [
+   {"says": "Uses AI and verifies what it produces", "checks": ["context", "reviewed", "caught", "verified"]},
+   {"says": "Debugs soundly when something fails", "checks": ["evidence", "edge", "explains"]},
+   {"says": "Manages scope and explains trade-offs", "checks": ["order", "scoped", "tradeoff", "reason"]}
+  ]
+ }
+}

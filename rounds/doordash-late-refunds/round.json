@@ -1,0 +1,126 @@
+{
+ "id": "doordash-late-refunds",
+ "company": "DoorDash",
+ "title": "Refunds for late orders",
+ "label": "Asked at DoorDash",
+ "kind": "build",
+ "minutes": 60,
+ "level": "full",
+ "runner": "pytest",
+ "parts": 4,
+ "protected": [],
+ "failing_at_start": 2,
+ "real_round": "Candidates describe 60 minutes in their own editor with an AI agent: fill in a stubbed workflow engine that refunds late orders, then partial refunds, a slow run and follow-ups on duplicate calls, at the interviewer's pace, with no expectation to finish. Ours is Python, fixes the rules the real interviewer would agree with you in writing, uses in-process fake services (some rooms want local HTTP services) and has no spoken recap or diagram.",
+ "sources": [
+  "https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/"
+ ],
+ "judge_note": "The real round also has a short recap and an ASCII architecture diagram at the end. Try both out loud.",
+ "areas": [
+  {
+   "name": "Following the workflow",
+   "part": 1,
+   "tests": [
+    "test_late_order_is_refunded_in_full",
+    "test_on_time_order_gets_nothing",
+    "test_line_order_does_not_matter",
+    "test_the_workflow_text_decides_the_path",
+    "test_a_flow_without_a_lateness_check"
+   ],
+   "where": "refunds/engine.py",
+   "cause": "A common slip, often from an assistant, is running every step in turn, so on-time orders are refunded too.",
+   "fix": "Walk the graph from START and follow only the edge for each step's outcome."
+  },
+  {
+   "name": "Who is owed what",
+   "part": 1,
+   "tests": [
+    "test_the_late_limit",
+    "test_earlier_refunds_count",
+    "test_the_right_order_is_used"
+   ],
+   "where": "refunds/nodes.py",
+   "cause": "Usually the tip is refunded, money already refunded is ignored, or the 10 minute limit is off by one.",
+   "fix": "Refundable is subtotal plus fees, a step pays only what is still missing, and 10 minutes counts as late."
+  },
+  {
+   "name": "Partial refunds and cancelling",
+   "part": 2,
+   "tests": [
+    "test_refund_depends_on_how_late",
+    "test_very_late_and_not_delivered_is_cancelled",
+    "test_tier_limits",
+    "test_only_very_late_undelivered_orders_are_cancelled",
+    "test_part_of_a_cent_is_dropped",
+    "test_cancel_without_a_refund"
+   ],
+   "where": "refunds/nodes.py",
+   "cause": "Tier limits are off by one, floats lose or add a cent, or new steps need the engine rewritten.",
+   "fix": "Use whole-number arithmetic and add each step as one more node type with named outcomes."
+  },
+  {
+   "name": "Topping up",
+   "part": 2,
+   "tests": [
+    "test_partial_refund_tops_up",
+    "test_an_order_that_gets_later_is_paid_the_rest",
+    "test_two_refund_steps_in_one_run"
+   ],
+   "where": "refunds/nodes.py",
+   "cause": "Each step pays its full level, or a key made from the order alone blocks the second, larger refund.",
+   "fix": "Pay the level minus everything already refunded, including in this run, and make the key differ between levels."
+  },
+  {
+   "name": "Unreliable services",
+   "part": 3,
+   "tests": [
+    "test_refund_when_the_order_service_has_errors",
+    "test_refund_when_the_payment_service_has_errors",
+    "test_every_call_is_retried",
+    "test_a_service_that_stays_down",
+    "test_a_message_that_cannot_be_sent"
+   ],
+   "where": "refunds/engine.py",
+   "cause": "Only some calls are retried, a lost reply is retried with a new key, or a failed message turns a paid refund into a failure.",
+   "fix": "Retry every call a bounded number of times, keep the key the same across attempts and treat the message as best effort."
+  },
+  {
+   "name": "Repeated tickets",
+   "part": 3,
+   "tests": [
+    "test_a_second_ticket_for_an_order",
+    "test_running_again_after_every_reply_was_lost",
+    "test_running_again_after_payments_was_down",
+    "test_two_tickets_at_the_same_moment",
+    "test_the_rest_is_still_paid_after_trouble"
+   ],
+   "where": "refunds/engine.py",
+   "cause": "A random key, or checking what was refunded and then paying, lets two runs for one order both pay or both message. A run that lost every reply also forgets the message.",
+   "fix": "Build the keys from the order and what is being paid, or lock per order. Remember a refund with no answer and settle it, with its message, on the next run. One lock for the whole process also passes, but then every other ticket waits behind this one through all its slow calls; a stronger answer makes only the same order wait."
+  },
+  {
+   "name": "Waiting on lookups",
+   "part": 4,
+   "tests": [
+    "test_order_and_eta_lookups",
+    "test_calls_made_by_one_run",
+    "test_a_long_flow_still_looks_things_up_once",
+    "test_a_failed_lookup_side_by_side_still_fails_cleanly"
+   ],
+   "where": "refunds/engine.py",
+   "cause": "Every step fetches what it needs again, one call after another.",
+   "fix": "Fetch the order and the ETA once each, at the same time, and share them between steps."
+  },
+  {
+   "name": "Waiting on the message",
+   "part": 4,
+   "tests": [
+    "test_the_answer_does_not_wait_for_the_message"
+   ],
+   "where": "refunds/engine.py",
+   "cause": "The message is sent inside the run, so the customer waits for the slowest and least important call.",
+   "fix": "Hand the message to a background thread or queue, with its own retries."
+  }
+ ],
+ "test_seconds": 180,
+ "seconds_per_test": 60
+}

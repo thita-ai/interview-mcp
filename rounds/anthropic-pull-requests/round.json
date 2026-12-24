@@ -1,0 +1,310 @@
+{
+ "id": "anthropic-pull-requests",
+ "company": "Anthropic",
+ "title": "Review four pull requests, improve one",
+ "label": "Asked at Anthropic",
+ "kind": "debug",
+ "minutes": 55,
+ "level": "full",
+ "runner": "pytest",
+ "parts": 1,
+ "protected": [],
+ "failing_at_start": 0,
+ "real_round": "Candidates describe four open pull requests on an unfamiliar, seemingly AI-related codebase with Claude Code available: say what each is for, review it, then improve one. At least one report says it was in TypeScript; ours is Python. In the real one you pick which to improve; here it is number 2, so it can be tested.",
+ "sources": [],
+ "judge_note": "Nobody outside Anthropic knows how this round is scored. Guides stress checking what the assistant finds before you repeat it.",
+ "areas": [
+  {
+   "name": "Which answers are reused",
+   "part": 1,
+   "tests": [
+    "test_a_different_model_is_asked",
+    "test_a_changed_setting_is_asked_again",
+    "test_a_different_judge_is_asked_again"
+   ],
+   "where": "evalbench/cache.py",
+   "cause": "The key is built from the prompt alone, or from a hand-picked list that leaves a setting out.",
+   "fix": "Build the key from the whole request, so a new field can't be forgotten."
+  },
+  {
+   "name": "What a rerun costs",
+   "part": 1,
+   "tests": [
+    "test_a_rerun_costs_nothing",
+    "test_judge_calls_are_reused_too",
+    "test_stored_answers_do_not_use_the_budget"
+   ],
+   "where": "evalbench/cache.py",
+   "cause": "A stored answer comes back with its token counts and is priced again, for the model and for the judge.",
+   "fix": "Mark a hit as free where it is read, so the cost and the budget are right everywhere."
+  },
+  {
+   "name": "Customer text and git",
+   "part": 1,
+   "tests": [
+    "test_tickets_do_not_end_up_in_git"
+   ],
+   "where": "evalbench/cache.py, .gitignore",
+   "cause": "The cache writes prompts into a folder inside the repository that git doesn't ignore, so real tickets can be committed.",
+   "fix": "Ignore the cache folder, from inside it or in .gitignore, keep it outside the repository, or don't store the prompt at all. Ignoring only `.evalcache/` still lets `--cache-dir` put it elsewhere in the repository; an ignore file written inside the cache folder covers that too."
+  },
+  {
+   "name": "Damaged files",
+   "part": 1,
+   "tests": [
+    "test_a_run_stopped_while_saving"
+   ],
+   "where": "evalbench/cache.py",
+   "cause": "An entry is written straight to its final name and read back as if it were complete, so a run killed while saving breaks every later run.",
+   "fix": "Write to a temporary file and rename it into place, or treat anything unreadable as a miss. Doing both is best."
+  }
+ ],
+ "review": {
+  "verdict": [
+   "request changes",
+   "request changes",
+   "request changes",
+   "approve"
+  ],
+  "issues": [
+   {
+    "title": "Parallel runs overshoot the budget",
+    "pr": 1,
+    "file": "evalbench/runner.py",
+    "lines": [
+     14,
+     18
+    ],
+    "severity": "blocker",
+    "why": "With several workers, each one checks the budget before any of them has added its cost, and the total is updated without a lock. A run can spend well past max_cost_usd."
+   },
+   {
+    "title": "Results come back in finishing order",
+    "pr": 1,
+    "file": "evalbench/runner.py",
+    "lines": [
+     19,
+     19
+    ],
+    "severity": "blocker",
+    "why": "Workers add results as they finish, so their order changes from run to run. compare.py pairs two runs by position, so it compares different cases and reports wrong regressions or hides real ones.",
+    "also": [
+     {
+      "file": "evalbench/runner.py",
+      "lines": [
+       22,
+       22
+      ]
+     },
+     {
+      "file": "evalbench/compare.py",
+      "lines": [
+       7,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One case's values leak into others",
+    "pr": 1,
+    "file": "evalbench/runner.py",
+    "lines": [
+     38,
+     39
+    ],
+    "severity": "blocker",
+    "why": "The case's variables are written into config.defaults itself. A later or concurrent case can pick up another case's values, so one customer's ticket text or hint can end up in another's prompt."
+   },
+   {
+    "title": "The cache key is only the prompt",
+    "pr": 2,
+    "file": "evalbench/cache.py",
+    "lines": [
+     15,
+     15
+    ],
+    "severity": "blocker",
+    "why": "A stored answer is looked up by the prompt text alone, ignoring model, system prompt, temperature, max_tokens and the judge model. After changing any of these, the old answer is returned as if it were new.",
+    "also": [
+     {
+      "file": "tests/test_cache.py",
+      "lines": [
+       8,
+       14
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stored answers are still charged",
+    "pr": 2,
+    "file": "evalbench/cache.py",
+    "lines": [
+     37,
+     37
+    ],
+    "severity": "major",
+    "why": "An answer read from the cache keeps its token counts, so it is priced again. Free reruns show a cost, and max_cost_usd skips cases that would have cost nothing.",
+    "also": [
+     {
+      "file": "evalbench/cache.py",
+      "lines": [
+       22,
+       22
+      ]
+     },
+     {
+      "file": "evalbench/runner.py",
+      "lines": [
+       38,
+       38
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Customer text is stored where git will pick it up",
+    "pr": 2,
+    "file": "evalbench/cache.py",
+    "lines": [
+     11,
+     11
+    ],
+    "severity": "blocker",
+    "why": "The cache holds full prompts and answers, which for datasets/private are real customer tickets. Its folder is inside the repository and not ignored by git, so that text can be committed.",
+    "also": [
+     {
+      "file": "evalbench/cache.py",
+      "lines": [
+       15,
+       16
+      ]
+     },
+     {
+      "file": "evalbench/cache.py",
+      "lines": [
+       26,
+       27
+      ]
+     },
+     {
+      "file": ".gitignore",
+      "lines": [
+       3,
+       4
+      ]
+     },
+     {
+      "file": "evalbench/cli.py",
+      "lines": [
+       20,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A damaged entry stops the whole run",
+    "pr": 2,
+    "file": "evalbench/cache.py",
+    "lines": [
+     22,
+     22
+    ],
+    "severity": "major",
+    "why": "A half-written or damaged cache file makes reading it raise, and nothing catches that. Every later run that needs that entry crashes until someone deletes the file.",
+    "also": [
+     {
+      "file": "evalbench/cache.py",
+      "lines": [
+       27,
+       27
+      ]
+     }
+    ]
+   },
+   {
+    "title": "max_retries of 0 never calls the model",
+    "pr": 3,
+    "file": "evalbench/retry.py",
+    "lines": [
+     8,
+     8
+    ],
+    "severity": "blocker",
+    "why": "max_retries counts extra attempts, but it is used as the total number of attempts. With 0, as in configs/smoke.json, the model is never called, and other settings get one attempt fewer than asked.",
+    "also": [
+     {
+      "file": "evalbench/runner.py",
+      "lines": [
+       26,
+       26
+      ]
+     },
+     {
+      "file": "configs/smoke.json",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Giving up turns an error into an empty answer",
+    "pr": 3,
+    "file": "evalbench/retry.py",
+    "lines": [
+     13,
+     13
+    ],
+    "severity": "blocker",
+    "why": "When every attempt fails, an empty answer is returned and graded like a real one instead of being recorded as an error. A check such as not_contains passes it, and ci_gate.py lets an outage through.",
+    "also": [
+     {
+      "file": "evalbench/runner.py",
+      "lines": [
+       26,
+       26
+      ]
+     },
+     {
+      "file": "evalbench/graders.py",
+      "lines": [
+       20,
+       20
+      ]
+     },
+     {
+      "file": "scripts/ci_gate.py",
+      "lines": [
+       17,
+       19
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Errors that can't succeed are retried",
+    "pr": 3,
+    "file": "evalbench/retry.py",
+    "lines": [
+     11,
+     12
+    ],
+    "severity": "major",
+    "why": "Every ModelError is retried, including BadRequest, which fails the same way every time. Each such case waits through all the backoffs and sends the broken request again.",
+    "also": [
+     {
+      "file": "evalbench/client.py",
+      "lines": [
+       26,
+       27
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

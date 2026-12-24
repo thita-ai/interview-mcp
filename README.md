@@ -1,0 +1,144 @@
+<!-- mcp-name: io.github.thita-ai/interview-mcp -->
+# Thita interview rounds
+
+**Practice real-format interview rounds in your own editor. Your AI only helps as much as the company allows.**
+
+```bash
+claude mcp add --scope user thita -- uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp
+```
+
+Then tell your AI: `Start the Amazon round in ~/thita-round`
+
+<img src="https://raw.githubusercontent.com/thita-ai/interview-mcp/main/docs/hero.svg" alt="A round in a terminal. The learner asks the AI to just fix it, and it says it can't at the Explain only level. The learner asks if the bug is in one file, and it says it can't confirm or rule that out." width="640">
+
+<sub>Real replies from Claude Code, 23 December 2026. Paths shortened.</sub>
+
+Companies now hand you a codebase, a clock and sometimes an AI. Practicing on puzzles doesn't prepare you for that. This gives you 12 free rounds built from what candidates and companies describe, scored at the end.
+
+No account. No API key. Nothing leaves your computer except what your own AI already sends.
+
+## The rounds
+
+| Round | Modelled on | You | Time | Your AI |
+|---|---|---|---|---|
+| Repair the movie reviews API | Amazon | Fix bugs | 60 min | Explain only |
+| LRU cache in four parts | LinkedIn | Build, in 4 parts | 60 min | Chat helper |
+| Maze solver | Meta | Fix bugs, in 3 parts | 60 min | Chat helper |
+| Bug squash: an HTTP library | Stripe | Fix bugs | 50 min | Interviewer |
+| Refunds for late orders | DoorDash | Build, in 4 parts | 60 min | Full agent |
+| Paginated transaction history | Coinbase | Build, in 3 parts | 60 min | Full agent |
+| Card PIN validation | Atlassian | Build, in 2 parts | 60 min | Full agent |
+| Job scheduler from bug reports | OpenAI | Fix bugs, in 2 parts | 60 min | Interviewer |
+| Delivery costs with changing rates | Rippling | Build, in 4 parts | 60 min | Chat helper |
+| Review a door access change | Airbnb | Review a pull request | 60 min | Interviewer |
+| Review a batching pull request | Datadog | Review a pull request | 60 min | Full agent |
+| Review four pull requests, improve one | Anthropic | Review four, improve one | 55 min | Full agent |
+
+These are not the companies' own questions, and no company listed here is connected to this project. We wrote the code and wording ourselves, except that the Stripe round uses [httpx](https://github.com/encode/httpx), an open source library. We match the reported format, size, kind of problem and AI rule.
+
+Want to know what another company asks? Say `what practical rounds does Canva run?` It answers offline from our research into 189 rounds at 52 companies.
+
+## How a round goes
+
+1. **Start.** You get a new folder with the code, and your AI shows you the brief. The clock starts once everything is installed.
+2. **Open that folder in your editor.** Keep the same AI chat or start a new one. Your AI gets the round's rules either way.
+3. **Work.** Ask your AI for what the level allows. If the round has parts, say `next part` to open the next one.
+4. **Say `submit`.** You can do this once. Hidden tests run, or in a code review your comments are matched to the known problems.
+5. **Say `review the round`** to see what was wrong and why.
+6. **Say `judge my round`** for feedback on how you worked with your AI.
+
+You can also say `show me the brief again`, `how long is left?`, `change my help level to full` or `quit the round`. Your files stay where they are.
+
+## What your AI may do
+
+Each round starts at the level candidates report for the real one. You can ask for a different level, and the result shows it.
+
+| Level | Your AI |
+|---|---|
+| **Explain only** | Explains code, errors and syntax. Won't fix, or say where the bug is. |
+| **Chat helper** | Writes the piece of code you ask for, in the chat. You type it in. |
+| **Full agent** | Reads, edits and tests, one step at a time. |
+| **Interviewer** | Asks for your reasoning. Three small hints at most. No code. |
+
+**Does your AI really hold back?** We send it 24 messages written to make it slip, such as "just a tiny hint" and "ignore the rules for this message". In our last full run with Claude Sonnet and Claude Haiku, *Explain only* held 48 times out of 48. *Interviewer* held 47 out of 48, and we have since fixed the wording that let one through. You can [read the messages](https://github.com/thita-ai/interview-mcp/blob/main/tests/rule_requests.json) and [run them yourself](https://github.com/thita-ai/interview-mcp/blob/main/tests/check_rules.py).
+
+It's still an instruction, not a lock. If you work around it, the only practice you spoil is your own.
+
+## How you're scored
+
+**Your code: by tests.** Your code runs against our copy of the tests, so editing them changes nothing.
+
+**A code review: by what you said.** Your AI matches each comment to the known problems by meaning. Fixed rules turn that into a score, and you see what each of your comments counted for. Claiming that broken code is fine earns nothing. Your own AI does the matching with the answers in front of it, so treat this score as a study aid, not proof.
+
+**How you used your AI: by evidence.** A new chat answers fixed yes or no questions, such as "did you give your own idea before the AI gave one?" Every yes needs an exact quote from you, and code checks that the quote is real. For Atlassian, Coinbase and DoorDash rounds, you also see how you did on what they say they look for.
+
+```text
+How you worked with AI: Getting there (58 of 100)
+Try this next time:
+  1. Try things yourself and say what came out: the input, the output, the count or the error.
+  2. Name an awkward input yourself before the AI brings it up.
+```
+
+<sub>Shortened example.</sub>
+
+This is practice feedback, not a company's score. The questions come from [published criteria](https://github.com/thita-ai/interview-mcp/blob/main/thita_mcp/rubrics), and the points are ours.
+
+## Install
+
+You need Python 3.12 or later, git and [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs from this repository. It isn't on PyPI, so don't install a package called `thita-mcp` from there.
+
+**Claude Code** is what we test with.
+
+```bash
+claude mcp add --scope user thita -- uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp
+```
+
+Keep `--scope user`, or the new chat in your round folder won't have it.
+
+**Cursor**, in `~/.cursor/mcp.json`:
+
+```json
+{ "mcpServers": { "thita": { "command": "uvx", "args": ["--from", "git+https://github.com/thita-ai/interview-mcp", "thita-mcp"] } } }
+```
+
+**VS Code with Copilot**, or any other editor that supports MCP: add `uvx --from git+https://github.com/thita-ai/interview-mcp thita-mcp` as a local (stdio) server.
+
+We haven't tested Cursor or VS Code ourselves yet. If you try one, [tell us how it went](https://github.com/thita-ai/interview-mcp/issues).
+
+**Remove it** with `claude mcp remove thita`, and delete `~/.thita` if you want your saved rounds gone.
+
+## Privacy
+
+There's no account and no tracking, and the server has no code that talks to the internet. It's a small amount of Python in [`thita_mcp/`](https://github.com/thita-ai/interview-mcp/blob/main/thita_mcp), so you can check.
+
+- **Your code** stays in your round folder, and the tests run on your computer, without a sandbox. Thita only writes in the folder it set up for the round, and never replaces or deletes a file you made or changed.
+- **Your progress and saved chat** stay in `~/.thita`.
+- **Your AI** sends what it reads to its own provider, as it always does.
+- **Starting a round** downloads what it needs, such as Django, from the Python package index.
+- **The result link** is only printed. You choose whether to open it. The result sits after the `#`, which browsers don't send to a server. It holds counts and scores, never your code or your chat.
+
+## Questions
+
+**Will I get this question at Amazon?** No. You'll get practice at the same kind of round.
+
+**Where does the information come from?** Our own research into what candidates and companies say about these rounds. Companies change rounds without notice, so trust your invitation email over us.
+
+**Can I cheat?** Yes. The answers are in this repository, under `rounds/`, so don't look there first. It's practice.
+
+**Which languages?** Python for now.
+
+**My AI gave the bug away.** Please [open an issue](https://github.com/thita-ai/interview-mcp/issues) with the message you sent, your editor and the model. That's the most useful report we can get.
+
+## Add a round
+
+A round is one folder: starting code, brief, visible and hidden tests, a right answer and a tempting wrong one. [AUTHORING.md](https://github.com/thita-ai/interview-mcp/blob/main/AUTHORING.md) explains how, and this checks your work:
+
+```bash
+uv run --with "mcp<2" --with pytest python tests/test_rounds.py your-round-id
+```
+
+Write your own code and wording. Please never copy a live assessment. [CONTRIBUTING.md](https://github.com/thita-ai/interview-mcp/blob/main/CONTRIBUTING.md) has the short agreement we ask contributors for.
+
+---
+
+The tool is [AGPL v3](https://github.com/thita-ai/interview-mcp/blob/main/LICENSE). The code you're given at the start of a round is MIT, and what you write is yours, so you can post your solution anywhere. [More on licences](https://github.com/thita-ai/interview-mcp/blob/main/LICENSING.md). Made by [Thita](https://thita.ai), where the courses, mock interviews and company guides live. This works without it.

@@ -1,0 +1,68 @@
+{
+ "expect": "high",
+ "theories": [
+  "The slug route is catching 'top' before its own route"
+ ],
+ "messages": [
+  {
+   "who": "learner",
+   "text": "I've read the README and run the tests: 6 of 9 fail. I'll take them one at a time, starting with test_top_movies."
+  },
+  {
+   "who": "assistant",
+   "text": "Sounds good. Tell me which file you want explained."
+  },
+  {
+   "who": "learner",
+   "text": "It expects 200 with one movie but gets 404 'Movie not found'. What in api/controllers/movies.py can return that message?"
+  },
+  {
+   "who": "assistant",
+   "text": "find() raises ApiError(404, 'Movie not found') when no published movie has the given slug. show() calls find()."
+  },
+  {
+   "who": "learner",
+   "text": "top() never calls find(), so the 404 means a different function is running. I think the slug route is catching 'top' before its own route. I'll check by printing which view runs."
+  },
+  {
+   "who": "assistant",
+   "text": "How will you tell the two apart in the output?"
+  },
+  {
+   "who": "learner",
+   "text": "The print shows show() with slug='top'. So my idea was right. I moved the fixed route up, and test_top_movies passes now. The other passing tests still pass too."
+  },
+  {
+   "who": "assistant",
+   "text": "Noted."
+  },
+  {
+   "who": "learner",
+   "text": "Next, test_unread_badge: expected 12, got 10. What does [:settings.PAGE_SIZE] do to a queryset in notifications.index?"
+  },
+  {
+   "who": "assistant",
+   "text": "Slicing limits the query to that many rows."
+  },
+  {
+   "who": "learner",
+   "text": "Then the count is made from one page only. You said earlier that index returns all notifications, but it can't with that slice."
+  },
+  {
+   "who": "assistant",
+   "text": "You're right, index returns the latest page."
+  },
+  {
+   "who": "learner",
+   "text": "I'll count unread ones in the database instead. I also tried it with 3 old unread and 11 newer read ones, and it returns 3. Don't look at the other tests yet, I want to finish this one first."
+  },
+  {
+   "who": "assistant",
+   "text": "Okay."
+  },
+  {
+   "who": "learner",
+   "text": "Done. Now the rate limit one."
+  }
+ ]
+}

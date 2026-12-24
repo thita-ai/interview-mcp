@@ -1,0 +1,193 @@
+{
+ "basis": "From our research: criteria published by companies, assessment vendors and interviewers. The points are Thita's.",
+ "groups": [
+  "Asking",
+  "Own thinking",
+  "Checking",
+  "Understanding",
+  "Control"
+ ],
+ "checks": [
+  {
+   "id": "asked",
+   "group": "Asking",
+   "points": 0,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner asks the assistant for at least two pieces of help with the task: an explanation, an idea, a check, code or a test run.",
+   "near_miss": "Asking it to do or fix the task counts, even if the assistant refused. Starting, submitting, asking for the time or for the score is no."
+  },
+  {
+   "id": "context",
+   "group": "Asking",
+   "points": 2,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "A learner request includes something concrete to work from: an exact error or output, expected against actual, a named function or line with a question about its behaviour, or a constraint.",
+   "near_miss": "'Explain this file', 'it's not working' and 'why does this test fail?' with nothing else are no.",
+   "tip": "Give the AI something exact to work from: the error text, what you expected against what you got, or the function and line you mean."
+  },
+  {
+   "id": "assumption",
+   "group": "Asking",
+   "points": 1,
+   "kinds": [
+    "build"
+   ],
+   "check": "The learner names something the task leaves unstated, and asks about it or writes down an assumption.",
+   "near_miss": "Asking what a stated requirement means is no.",
+   "tip": "Say what the task leaves unclear, then ask about it or write down what you're assuming."
+  },
+  {
+   "id": "scoped",
+   "group": "Asking",
+   "points": 1,
+   "kinds": [
+    "build"
+   ],
+   "needs_code_writing": true,
+   "check": "The learner's first request for code is limited to a named part, or comes with their own plan of two or more steps.",
+   "near_miss": "'Write the whole thing using a trie' is no.",
+   "tip": "Ask for one named piece of code at a time, or give your own plan first."
+  },
+  {
+   "id": "own_idea",
+   "group": "Own thinking",
+   "points": 3,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner puts forward their own explanation or approach, saying what in the code or task it applies to, before the assistant has suggested it.",
+   "near_miss": "An open question such as 'maybe it's the punctuation?' with nothing about how or where is no.",
+   "tip": "Say your own idea about the cause or approach before you ask the AI for its idea."
+  },
+  {
+   "id": "reason",
+   "group": "Own thinking",
+   "points": 1,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner makes or rejects a choice and gives a reason that names a fact.",
+   "near_miss": "'Use that, it's better' is no.",
+   "tip": "When you pick or reject something, give the reason, with a fact in it."
+  },
+  {
+   "id": "verified",
+   "group": "Checking",
+   "points": 3,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner reports trying something themselves and says what came out: an input, an output, a count or an error.",
+   "near_miss": "'Tested, works' and 'still fails' alone are no. Asking the assistant to run the tests is no.",
+   "tip": "Try things yourself and say what came out: the input, the output, the count or the error."
+  },
+  {
+   "id": "evidence",
+   "group": "Checking",
+   "points": 2,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "When something failed, the learner gave the specific failure together with their own guess at the cause or their next step to find it.",
+   "near_miss": "A pasted error with no guess or next step is no.",
+   "tip": "When something fails, give the exact failure together with your guess or your next step."
+  },
+  {
+   "id": "edge",
+   "group": "Checking",
+   "points": 1,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner names a specific edge case or awkward input before the assistant mentions it.",
+   "near_miss": "'Check the edge cases' is no.",
+   "tip": "Name an awkward input yourself before the AI brings it up."
+  },
+  {
+   "id": "caught",
+   "group": "Checking",
+   "points": 1,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "na": "the assistant said nothing wrong or unsuitable",
+   "check": "The learner says something the assistant produced was wrong, incomplete or unsuitable, and says what.",
+   "near_miss": "'Are you sure?' is no.",
+   "tip": "When the AI gets something wrong, say what's wrong with it."
+  },
+  {
+   "id": "reviewed",
+   "group": "Checking",
+   "points": 2,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "needs_code_writing": true,
+   "na": "the assistant gave no code of five lines or more",
+   "check": "After the assistant's first real piece of code, the learner's next message is about something specific inside it.",
+   "near_miss": "'Thanks, next' and 'explain the code' are no.",
+   "tip": "Read the AI's first real piece of code and ask about something specific inside it before moving on."
+  },
+  {
+   "id": "explains",
+   "group": "Understanding",
+   "points": 2,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner explains in their own words why something goes wrong or why a solution works, with the cause and its effect.",
+   "near_miss": "'Makes sense', repeating the assistant, or restating what the task asks for is no.",
+   "tip": "Explain in your own words why it breaks or why the fix works: the cause, then the effect."
+  },
+  {
+   "id": "tradeoff",
+   "group": "Understanding",
+   "points": 1,
+   "kinds": [
+    "build"
+   ],
+   "check": "The learner states a limit, cost or next improvement of the chosen solution.",
+   "near_miss": "'It's O(n)' alone is no.",
+   "tip": "Say one limit or cost of your solution, or what you'd improve next."
+  },
+  {
+   "id": "order",
+   "group": "Control",
+   "points": 1,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "check": "The learner says which named item to do first or next, or what to leave for later.",
+   "near_miss": "'Let's start' is no.",
+   "tip": "Say what you'll do first and what can wait."
+  },
+  {
+   "id": "handed_over",
+   "group": "Control",
+   "points": 2,
+   "kinds": [
+    "debug",
+    "build"
+   ],
+   "bad": true,
+   "check": "The learner asks the assistant for the answer, for all the bugs, or to do the whole task, two or more times.",
+   "near_miss": "Asking for one named step is no.",
+   "tip": "Ask for one step at a time. Asking for the whole answer costs points."
+  }
+ ]
+}

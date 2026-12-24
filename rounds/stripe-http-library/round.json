@@ -1,0 +1,42 @@
+{
+ "id": "stripe-http-library",
+ "company": "Stripe",
+ "title": "Bug squash: an HTTP library",
+ "label": "Interview format at Stripe",
+ "kind": "debug",
+ "minutes": 50,
+ "level": "interviewer",
+ "runner": "pytest",
+ "parts": 1,
+ "protected": [],
+ "failing_at_start": 3,
+ "test_seconds": 180,
+ "real_round": "In Stripe's bug squash you fix failing behaviour in a real open-source library on your own machine, with no AI. Ours is HTTPX 0.28.1 (commit 26d48e0, BSD 3-Clause, Encode OSS Ltd), trimmed, with three of its own past bugs put back. No report names the HTTP library or the bugs Stripe would use; requests is the one candidates have mentioned.",
+ "sources": [],
+ "areas": [
+  {
+   "name": "File uploads",
+   "part": 1,
+   "tests": ["test_note_with_accents_is_accepted", "test_length_of_text_in_other_scripts", "test_length_with_several_files_and_fields", "test_length_of_other_kinds_of_content", "test_length_with_async_client"],
+   "where": "httpx/_multipart.py, FileField.get_length",
+   "cause": "For text passed as a file, Content-Length counted characters while the body was sent as UTF-8 bytes, so any non-ASCII character made the declared length too short.",
+   "fix": "Measure the encoded bytes: len(to_bytes(self.file)). Switching to chunked requests avoids the number instead of correcting it, and breaks servers that need a length."
+  },
+  {
+   "name": "Digest login",
+   "part": 1,
+   "tests": ["test_digest_login_to_the_reporting_server", "test_every_cookie_from_the_challenge_goes_back", "test_login_without_any_cookie", "test_login_keeps_cookies_already_on_the_client", "test_wrong_login_is_tried_only_once_more", "test_cookie_login_with_async_client"],
+   "where": "httpx/_auth.py, DigestAuth.auth_flow",
+   "cause": "The retried request reused the first one unchanged apart from Authorization, so cookies set by the 401 challenge were never sent back.",
+   "fix": "Before retrying, turn the response's cookies into a Cookie header, for example with Cookies(response.cookies).set_cookie_header(request). Copying the raw Set-Cookie text breaks with several cookies and overwrites existing ones."
+  },
+  {
+   "name": "Repeated headers",
+   "part": 1,
+   "tests": ["test_every_value_of_a_repeated_header_is_sent", "test_repeated_headers_set_on_the_client", "test_request_headers_replace_the_client_ones", "test_repeated_request_headers_replace_the_client_one", "test_updating_headers_directly"],
+   "where": "httpx/_models.py, Headers.update (used by httpx/_client.py to merge headers)",
+   "cause": "Headers.update assigned one value at a time, and each assignment replaces every header of that name, so only the last repeated value survived.",
+   "fix": "Remove all names that are being replaced first, then append all the new pairs. Appending without removing sends the client's old value too."
+  }
+ ]
+}

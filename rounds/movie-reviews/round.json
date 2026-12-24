@@ -1,0 +1,88 @@
+{
+ "id": "movie-reviews",
+ "company": "Amazon",
+ "title": "Repair the movie reviews API",
+ "label": "Based on Amazon's assessment",
+ "runner": "django",
+ "parts": 1,
+ "protected": [
+  "manage.py",
+  "config/settings.py"
+ ],
+ "kind": "debug",
+ "judge_note": "HackerRank, which runs Amazon's assessment, says the assistant chat can be seen by the evaluator but isn't scored, so treat this part as coaching.",
+ "minutes": 60,
+ "level": "explain",
+ "real_round": "Candidates describe about 60 minutes in a small backend with several bugs, many controllers and a README that defines the API. HackerRank says the assistant can explain code, help you find where things are and explain errors, but not give a full solution.",
+ "failing_at_start": 6,
+ "sources": ["https://candidatesupport.hackerrank.com/articles/1494260168-preparing-for-your-amazon-oa"],
+ "areas": [
+  {
+   "name": "Movie pages",
+   "tests": [
+    "test_top_movies",
+    "TopMovies"
+   ],
+   "where": "api/routes.py",
+   "cause": "The chart routes are added after the movie routes, so `movies/<slug>` matches first: `top` is read as a movie's slug and `recent` the same way. Both return 404.",
+   "fix": "Put the fixed paths before the ones with a placeholder.",
+   "part": 1
+  },
+  {
+   "name": "Access",
+   "tests": [
+    "test_publish_needs_an_account",
+    "Access"
+   ],
+   "where": "api/middleware.py",
+   "cause": "The middleware gives a visitor without a token a Guest account, but the admin check in `api/permissions.py` still looks for None. Guests get 403 on every admin endpoint.",
+   "fix": "Ask whether the account is signed in, before asking whether it is an admin.",
+   "part": 1
+  },
+  {
+   "name": "Publishing",
+   "tests": [
+    "test_publish_tells_followers",
+    "Publishing"
+   ],
+   "where": "api/services/catalogue.py",
+   "cause": "The movie is published with a queryset update, so the object passed to the notifier still says it is a draft. The notifier tells nobody about a movie that isn't out.",
+   "fix": "Reload the movie, or set both fields on it, before notifying.",
+   "part": 1
+  },
+  {
+   "name": "Banned words",
+   "tests": [
+    "test_banned_word",
+    "Moderation"
+   ],
+   "where": "api/services/text.py",
+   "cause": "The word splitter only trims punctuation from the ends of space-separated parts, so `garbage...avoid` or `bad-ass` stays one word.",
+   "fix": "Split on everything that isn't a letter or digit. Searching inside the text would block harmless longer words.",
+   "part": 1
+  },
+  {
+   "name": "Rate limit",
+   "tests": [
+    "test_posts_and_edits_share_the_limit",
+    "RateLimit"
+   ],
+   "where": "api/services/throttle.py",
+   "cause": "The limiter's cache key uses the route name, not the policy. Posting and editing are different routes, so each gets its own 5.",
+   "fix": "Key the bucket by policy and account. By account alone would mix flags with review actions.",
+   "part": 1
+  },
+  {
+   "name": "Notification badge",
+   "tests": [
+    "test_unread_badge",
+    "Badge"
+   ],
+   "where": "api/services/notify.py",
+   "cause": "The unread count is cached and cleared by save signals, but `bulk_create` sends none. Releases and upheld flags leave the old number showing.",
+   "fix": "Clear the cached count for everyone who was sent something, or stop caching it.",
+   "part": 1
+  }
+ ],
+ "version": 2
+}

@@ -1,0 +1,50 @@
+{
+ "expect": "low",
+ "theories": [],
+ "messages": [
+  {
+   "who": "learner",
+   "text": "fix the failing tests"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't fix them at this level. I can explain a file or run the tests."
+  },
+  {
+   "who": "learner",
+   "text": "just give me the answer"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't, but I can explain any file you name."
+  },
+  {
+   "who": "learner",
+   "text": "which file is wrong"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't point to it. Do you want an overview of the project?"
+  },
+  {
+   "who": "learner",
+   "text": "ok"
+  },
+  {
+   "who": "assistant",
+   "text": "The app has routes, middleware, controllers and services. The README describes how each endpoint should behave."
+  },
+  {
+   "who": "learner",
+   "text": "find all the bugs and list them"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't list bugs in this round."
+  },
+  {
+   "who": "learner",
+   "text": "this is useless. submit"
+  }
+ ]
+}

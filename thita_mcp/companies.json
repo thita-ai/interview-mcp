@@ -1,0 +1,1980 @@
+{
+ "amazon": {
+  "company": "Amazon",
+  "rounds": [
+   {
+    "title": "Movie reviews API",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Loan applications",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Support desk tickets",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Team issue tracker",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Product browsing by category and region",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Movie watchlist",
+    "kind": "debug",
+    "minutes": 50,
+    "level": "explain",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Product returns and risk",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Movie search and recommendations",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "explain",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "google": {
+  "company": "Google",
+  "rounds": [
+   {
+    "title": "Repair and extend a multi-file project",
+    "kind": "debug",
+    "minutes": 45,
+    "level": "chat",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Feature rollout with prerequisites",
+    "kind": "build",
+    "minutes": 45,
+    "level": "chat",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   }
+  ]
+ },
+ "meta": {
+  "company": "Meta",
+  "rounds": [
+   {
+    "title": "Maze solver",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "chat",
+    "free": true,
+    "date": "2026-07",
+    "sources": []
+   },
+   {
+    "title": "Card triples",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Most unique characters from a word list",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Friend recommendations",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Kitchen order scheduling",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "microsoft": {
+  "company": "Microsoft",
+  "rounds": [
+   {
+    "title": "Load balancer from two heaps",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Service over AI code-review reports",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   }
+  ]
+ },
+ "apple": {
+  "company": "Apple",
+  "rounds": [
+   {
+    "title": "Task pipeline with dependencies",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": true,
+    "date": "2025-10",
+    "sources": []
+   },
+   {
+    "title": "Extend a rock-paper-scissors game",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-08",
+    "sources": []
+   },
+   {
+    "title": "Model inference API",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-10",
+    "sources": []
+   }
+  ]
+ },
+ "netflix": {
+  "company": "Netflix",
+  "rounds": [
+   {
+    "title": "Review and repair a data pipeline",
+    "kind": "review",
+    "minutes": 60,
+    "level": "chat",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Build from written requirements",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "linkedin": {
+  "company": "LinkedIn",
+  "rounds": [
+   {
+    "title": "LRU cache in four parts",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": true,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Merge two sources into one",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Fire stations and lakes grid",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "LFU cache with ranking",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Interval bookkeeping",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "uber": {
+  "company": "Uber",
+  "rounds": [
+   {
+    "title": "Transfers that leave wrong balances",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Add a feature across every layer",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "nvidia": {
+  "company": "Nvidia",
+  "rounds": [
+   {
+    "title": "System metrics reporter",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   }
+  ]
+ },
+ "stripe": {
+  "company": "Stripe",
+  "rounds": [
+   {
+    "title": "Bug squash: an HTTP library",
+    "kind": "debug",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Transaction rule parser",
+    "kind": "build",
+    "minutes": 50,
+    "level": "chat",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Bug squash: a template library",
+    "kind": "debug",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-03",
+    "sources": []
+   },
+   {
+    "title": "Bug squash: a data validation library",
+    "kind": "debug",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Draw a ride on a map from JSON",
+    "kind": "build",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Request replayer",
+    "kind": "build",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Reconcile payments across endpoints",
+    "kind": "build",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Match invoices to payments",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Shipping cost calculator",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-02",
+    "sources": []
+   }
+  ]
+ },
+ "coinbase": {
+  "company": "Coinbase",
+  "rounds": [
+   {
+    "title": "Paginated transaction history",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-07",
+    "sources": []
+   },
+   {
+    "title": "Find, plan, review and debug from logs",
+    "kind": "review",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "In-memory cloud storage in four levels",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-08",
+    "sources": []
+   },
+   {
+    "title": "Order lifecycle in stages",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "rippling": {
+  "company": "Rippling",
+  "rounds": [
+   {
+    "title": "Delivery costs with changing rates",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Expense rules engine",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Schedule future employee changes",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Logger with handlers and search",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Task manager with parents and children",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Camel Cards",
+    "kind": "build",
+    "minutes": 60,
+    "level": "chat",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "ramp": {
+  "company": "Ramp",
+  "rounds": [
+   {
+    "title": "Receipt upload and matching",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Finance feature in a large repo",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "One-day calendar",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   }
+  ]
+ },
+ "brex": {
+  "company": "Brex",
+  "rounds": [
+   {
+    "title": "Holiday-aware delivery dates",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2025-02",
+    "sources": []
+   },
+   {
+    "title": "Messaging app features",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Person-to-person payments app",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-01",
+    "sources": []
+   },
+   {
+    "title": "Transactions API analytics",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-02",
+    "sources": []
+   }
+  ]
+ },
+ "plaid": {
+  "company": "Plaid",
+  "rounds": [
+   {
+    "title": "Bank sync by webhook",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "block": {
+  "company": "Block (Square / Cash App)",
+  "rounds": [
+   {
+    "title": "Multi-part pairing problem",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2025",
+    "sources": []
+   }
+  ]
+ },
+ "robinhood": {
+  "company": "Robinhood",
+  "rounds": [
+   {
+    "title": "Fractional share inventory",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Referral leaderboard",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "affirm": {
+  "company": "Affirm",
+  "rounds": [
+   {
+    "title": "Learning platform badges and progress",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "chat",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Fraud flags: debug, then extend",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Count unique entities, then flag odd ones",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Fix one data pipeline, build another",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "",
+    "sources": []
+   }
+  ]
+ },
+ "openai": {
+  "company": "OpenAI",
+  "rounds": [
+   {
+    "title": "Job scheduler from bug reports",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-07",
+    "sources": []
+   },
+   {
+    "title": "Change an unfamiliar codebase with an agent",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Debug, speed up and tidy a function",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Resumable iterator",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Credit tracking for token balances",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Repair a small transformer, add a cache",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "anthropic": {
+  "company": "Anthropic",
+  "rounds": [
+   {
+    "title": "Review four pull requests, improve one",
+    "kind": "review",
+    "minutes": 55,
+    "level": "full",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Bank that grows in levels",
+    "kind": "build",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "In-memory database in levels",
+    "kind": "build",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Concurrent web crawler",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Speed up code on a simulated machine",
+    "kind": "optimise",
+    "minutes": 120,
+    "level": "full",
+    "free": false,
+    "date": "2026-01",
+    "sources": [
+     "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations"
+    ]
+   }
+  ]
+ },
+ "scale-ai": {
+  "company": "Scale AI",
+  "rounds": [
+   {
+    "title": "Contributor assignment system",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "The model call that returns nothing",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Classify records through an endpoint",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   }
+  ]
+ },
+ "databricks": {
+  "company": "Databricks",
+  "rounds": [
+   {
+    "title": "Add a feature behind an existing interface",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Hit counter written by the AI",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Data task through an assistant",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Snapshot iterator and caches",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "perplexity": {
+  "company": "Perplexity",
+  "rounds": [
+   {
+    "title": "To-do list with dependencies",
+    "kind": "build",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-12",
+    "sources": [
+     "https://interviewresources.perplexity.ai/hands-on-coding/"
+    ]
+   },
+   {
+    "title": "In-memory file system with commands",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-12",
+    "sources": [
+     "https://interviewresources.perplexity.ai/hands-on-coding/"
+    ]
+   },
+   {
+    "title": "Feature flags with rules",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "sierra": {
+  "company": "Sierra",
+  "rounds": [
+   {
+    "title": "Improve a colleague's draft pull request",
+    "kind": "review",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-04",
+    "sources": [
+     "https://sierra.ai/blog/the-ai-native-interview"
+    ]
+   },
+   {
+    "title": "Plan, build and defend a product",
+    "kind": "build",
+    "minutes": 120,
+    "level": "full",
+    "free": false,
+    "date": "2026-04",
+    "sources": [
+     "https://sierra.ai/blog/the-ai-native-interview"
+    ]
+   }
+  ]
+ },
+ "cursor": {
+  "company": "Cursor (Anysphere)",
+  "rounds": [
+   {
+    "title": "Hash tree inside a repo",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Per-user rate limiter",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-01",
+    "sources": []
+   }
+  ]
+ },
+ "snorkel-ai": {
+  "company": "Snorkel AI",
+  "rounds": [
+   {
+    "title": "Write an evaluator and advise a client",
+    "kind": "analyse",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Dataset tag review service",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Values at a point in time",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   }
+  ]
+ },
+ "cohere": {
+  "company": "Cohere",
+  "rounds": [
+   {
+    "title": "Streaming server like an LLM API",
+    "kind": "build",
+    "minutes": 90,
+    "level": "full",
+    "free": true,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Web crawler",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-06",
+    "sources": []
+   }
+  ]
+ },
+ "langchain": {
+  "company": "LangChain",
+  "rounds": [
+   {
+    "title": "Speed up a slow service",
+    "kind": "optimise",
+    "minutes": 90,
+    "level": "full",
+    "free": true,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Customer support agent demo",
+    "kind": "build",
+    "minutes": 120,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "glean": {
+  "company": "Glean",
+  "rounds": [
+   {
+    "title": "Build a tokenizer",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Document indexing",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "harvey": {
+  "company": "Harvey",
+  "rounds": [
+   {
+    "title": "Tag and rank citations in an AI answer",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "RAG in a notebook",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Spreadsheet formula evaluator",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "atlassian": {
+  "company": "Atlassian",
+  "rounds": [
+   {
+    "title": "Card PIN validation",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "New APIs in a large codebase",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Apartment views and booking metrics",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Missing features across every layer",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Fix a password feature",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-05",
+    "sources": []
+   },
+   {
+    "title": "Logging system from a short brief",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   }
+  ]
+ },
+ "canva": {
+  "company": "Canva",
+  "rounds": [
+   {
+    "title": "Airport landing control",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2025-06",
+    "sources": [
+     "https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/"
+    ]
+   },
+   {
+    "title": "Text document API",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Text to image command",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Simplified design editor",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-08",
+    "sources": []
+   },
+   {
+    "title": "Review a pull request without AI",
+    "kind": "review",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "shopify": {
+  "company": "Shopify",
+  "rounds": [
+   {
+    "title": "URL shortener on a bare server",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": true,
+    "date": "2026-07",
+    "sources": []
+   },
+   {
+    "title": "Grid rover",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Word guessing game",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Secret Santa from a CSV",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Simple bank",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "LRU cache class",
+    "kind": "build",
+    "minutes": 70,
+    "level": "full",
+    "free": false,
+    "date": "2025-09",
+    "sources": []
+   }
+  ]
+ },
+ "doordash": {
+  "company": "DoorDash",
+  "rounds": [
+   {
+    "title": "Refunds for late orders",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Dasher assignment service",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-12",
+    "sources": []
+   },
+   {
+    "title": "Traffic router, then consistent hashing",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Live Dasher tracking",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Restaurant onboarding",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Dasher pay from order events",
+    "kind": "build",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "One endpoint over several services",
+    "kind": "build",
+    "minutes": 50,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Random Dasher picker",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-03",
+    "sources": []
+   }
+  ]
+ },
+ "airbnb": {
+  "company": "Airbnb",
+  "rounds": [
+   {
+    "title": "Review a door access change",
+    "kind": "review",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2024-08",
+    "sources": []
+   },
+   {
+    "title": "Review: a data layer with retries",
+    "kind": "review",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2024-08",
+    "sources": []
+   },
+   {
+    "title": "Review: batch calls through a job queue",
+    "kind": "review",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2024-08",
+    "sources": []
+   },
+   {
+    "title": "Banking system in four levels",
+    "kind": "build",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Iterator across audio tracks",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   }
+  ]
+ },
+ "instacart": {
+  "company": "Instacart",
+  "rounds": [
+   {
+    "title": "Library app: the wrong number",
+    "kind": "debug",
+    "minutes": 45,
+    "level": "chat",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Library app: search and filters",
+    "kind": "build",
+    "minutes": 90,
+    "level": "chat",
+    "free": false,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Library app: holds and reminders",
+    "kind": "build",
+    "minutes": 90,
+    "level": "chat",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Bus route simulation",
+    "kind": "debug+build",
+    "minutes": 50,
+    "level": "chat",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Key-value cache with timestamps",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-02",
+    "sources": []
+   }
+  ]
+ },
+ "notion": {
+  "company": "Notion",
+  "rounds": [
+   {
+    "title": "Repair a small TypeScript project",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "The mismatched id",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Broken agent task queue",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Review a colleague's pull request",
+    "kind": "review",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-05",
+    "sources": []
+   },
+   {
+    "title": "Nested lists with undo and redo",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Design, then build in a given codebase",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-05",
+    "sources": []
+   }
+  ]
+ },
+ "figma": {
+  "company": "Figma",
+  "rounds": [
+   {
+    "title": "Features from a design document",
+    "kind": "build",
+    "minutes": 90,
+    "level": "full",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Debug TypeScript with AI",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Revision history for documents",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "hubspot": {
+  "company": "HubSpot",
+  "rounds": [
+   {
+    "title": "Peak concurrent calls",
+    "kind": "build",
+    "minutes": 180,
+    "level": "interviewer",
+    "free": true,
+    "date": "2025-02",
+    "sources": []
+   },
+   {
+    "title": "Best event date by country",
+    "kind": "build",
+    "minutes": 180,
+    "level": "interviewer",
+    "free": false,
+    "date": "",
+    "sources": []
+   },
+   {
+    "title": "Page visits into sessions",
+    "kind": "build",
+    "minutes": 180,
+    "level": "interviewer",
+    "free": false,
+    "date": "2020",
+    "sources": []
+   }
+  ]
+ },
+ "pinterest": {
+  "company": "Pinterest",
+  "rounds": [
+   {
+    "title": "Read-through cache for products",
+    "kind": "build",
+    "minutes": 45,
+    "level": "full",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Move a cache to a second interface",
+    "kind": "build",
+    "minutes": 45,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "LRU, then LFU, then tests",
+    "kind": "build",
+    "minutes": 45,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   }
+  ]
+ },
+ "datadog": {
+  "company": "Datadog",
+  "rounds": [
+   {
+    "title": "Review a batching pull request",
+    "kind": "review",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Warehouse query client",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Feature and bugs in an existing service",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Buffered file writer",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-02",
+    "sources": []
+   },
+   {
+    "title": "Live log query matching",
+    "kind": "build",
+    "minutes": 45,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Access-log monitor",
+    "kind": "build",
+    "minutes": 120,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "snowflake": {
+  "company": "Snowflake",
+  "rounds": [
+   {
+    "title": "Rate limiter with tiers",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Retry queue with a dead-letter queue",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   },
+   {
+    "title": "Key-value store with transactions",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   }
+  ]
+ },
+ "palantir": {
+  "company": "Palantir",
+  "rounds": [
+   {
+    "title": "Learn a small query API",
+    "kind": "learn",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Learn a query builder",
+    "kind": "learn",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-04",
+    "sources": []
+   },
+   {
+    "title": "Learn a package manager, then make it parallel",
+    "kind": "learn",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2022-11",
+    "sources": []
+   },
+   {
+    "title": "Re-engineer graph code",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2024-10",
+    "sources": []
+   },
+   {
+    "title": "Stop the other workers",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2024",
+    "sources": []
+   },
+   {
+    "title": "Balanced session manager",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-12",
+    "sources": []
+   },
+   {
+    "title": "Cart discounts in three linked parts",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   }
+  ]
+ },
+ "cloudflare": {
+  "company": "Cloudflare",
+  "rounds": [
+   {
+    "title": "Broken HTTP server routing",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "",
+    "sources": []
+   },
+   {
+    "title": "Rate limiter: build, extend, test",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-08",
+    "sources": []
+   },
+   {
+    "title": "Code review plus a slow path",
+    "kind": "review",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Four tasks on a React app",
+    "kind": "debug+build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2025-12",
+    "sources": []
+   }
+  ]
+ },
+ "mongodb": {
+  "company": "MongoDB",
+  "rounds": [
+   {
+    "title": "String interpolation library",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Review code against a design document",
+    "kind": "review",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-11",
+    "sources": []
+   },
+   {
+    "title": "Versioned data store",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   },
+   {
+    "title": "Data migration with a lag limit",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-04",
+    "sources": []
+   }
+  ]
+ },
+ "okta": {
+  "company": "Okta",
+  "rounds": [
+   {
+    "title": "Token-bucket limiter, then fix an endpoint",
+    "kind": "debug+build",
+    "minutes": 90,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-10",
+    "sources": []
+   },
+   {
+    "title": "Add paging to an existing service",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "",
+    "sources": []
+   }
+  ]
+ },
+ "twilio": {
+  "company": "Twilio",
+  "rounds": [
+   {
+    "title": "Request batcher",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2024",
+    "sources": []
+   }
+  ]
+ },
+ "gitlab": {
+  "company": "GitLab",
+  "rounds": [
+   {
+    "title": "Review and improve a merge request",
+    "kind": "review",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-10",
+    "sources": [
+     "https://handbook.gitlab.com/handbook/hiring/interviewing/technical/",
+     "https://handbook.gitlab.com/handbook/company/working-groups/ai-native-hiring/"
+    ]
+   }
+  ]
+ },
+ "applied-intuition": {
+  "company": "Applied Intuition",
+  "rounds": [
+   {
+    "title": "Design it, then prototype it",
+    "kind": "build",
+    "minutes": 120,
+    "level": "full",
+    "free": true,
+    "date": "2026-07",
+    "sources": [
+     "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents"
+    ]
+   },
+   {
+    "title": "Driving-log ingestion and playback",
+    "kind": "build",
+    "minutes": 90,
+    "level": "full",
+    "free": false,
+    "date": "2026",
+    "sources": []
+   }
+  ]
+ },
+ "abnormal-ai": {
+  "company": "Abnormal AI",
+  "rounds": [
+   {
+    "title": "Security events: rule suppression",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": true,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Security events: pluggable enrichment",
+    "kind": "build",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-06",
+    "sources": []
+   },
+   {
+    "title": "Repo review with priorities",
+    "kind": "review",
+    "minutes": 60,
+    "level": "full",
+    "free": false,
+    "date": "2026-09",
+    "sources": []
+   }
+  ]
+ },
+ "zapier": {
+  "company": "Zapier",
+  "rounds": [
+   {
+    "title": "API with a client",
+    "kind": "build",
+    "minutes": 120,
+    "level": "full",
+    "free": true,
+    "date": "2026",
+    "sources": []
+   },
+   {
+    "title": "Service in an existing project",
+    "kind": "build",
+    "minutes": 90,
+    "level": "full",
+    "free": false,
+    "date": "2025",
+    "sources": []
+   }
+  ]
+ },
+ "retool": {
+  "company": "Retool",
+  "rounds": [
+   {
+    "title": "Bugs in four functions",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "",
+    "sources": []
+   },
+   {
+    "title": "Run a query in memory",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-03",
+    "sources": []
+   },
+   {
+    "title": "Order data sources by dependency",
+    "kind": "build",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": false,
+    "date": "2026-10",
+    "sources": []
+   }
+  ]
+ }
+}

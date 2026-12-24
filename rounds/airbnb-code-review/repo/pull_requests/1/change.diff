@@ -1,0 +1,249 @@
+diff --git a/doors/api.py b/doors/api.py
+--- a/doors/api.py
++++ b/doors/api.py
+@@ -39,7 +39,7 @@
+         self._require_guest(user_id, booking_id)
+         found = []
+         for lock_id, digits in self.codes.codes_for(booking_id):
+-            value = self.codes.details(lock_id, digits)
++            value = self.codes.details(lock_id, digits, consistency=Consistency.ONE)
+             if value and value["status"] == "active":
+                 found.append({"lock_id": lock_id, "digits": digits, "ends_at": value["ends_at"]})
+         return found
+@@ -51,6 +51,16 @@
+         self.audit.record(lock_id, "revoked")
+         return {"ok": True}
+ 
++    def extend(self, user_id, booking_id, ends_at):
++        """A later checkout."""
++        codes = self.codes.codes_for(booking_id)
++        if not codes:
++            raise NotFound("no such booking")
++        moved = self.codes.extend_stay(booking_id, ends_at)
++        for lock_id, _ in codes:
++            self.audit.record(lock_id, "extended", booking_id)
++        return {"ok": True, "codes": moved}
++
+     def history(self, host_id, lock_id):
+         self._require_host(host_id, lock_id)
+         return self.audit.history(lock_id)
+diff --git a/doors/audit.py b/doors/audit.py
+--- a/doors/audit.py
++++ b/doors/audit.py
+@@ -3,7 +3,7 @@
+ 
+ from store.client import Consistency
+ 
+-from . import keys
++from . import config, keys
+ 
+ 
+ class Audit:
+@@ -14,7 +14,9 @@
+     def record(self, lock_id, event, booking_id=None):
+         at = self.clock.now()
+         entry = {"at": at, "lock_id": lock_id, "event": event, "booking_id": booking_id}
+-        self.client.put(keys.audit(lock_id, at, uuid.uuid4().hex), entry, consistency=Consistency.QUORUM)
++        # Hosts read this history.
++        self.client.put(keys.audit(lock_id, at, uuid.uuid4().hex), entry, consistency=Consistency.ALL,
++                        retries=config.STORE_RETRIES)
+ 
+     def history(self, lock_id, limit=50):
+         rows = self.client.scan(f"audit/{lock_id}/", consistency=Consistency.ONE)
+diff --git a/doors/codes.py b/doors/codes.py
+--- a/doors/codes.py
++++ b/doors/codes.py
+@@ -3,6 +3,7 @@
+ import secrets
+ 
+ from store.client import Consistency
++from store.errors import StoreError
+ 
+ from . import config, keys
+ 
+@@ -18,6 +19,7 @@
+         self.client = client
+         self.clock = clock
+         self.rng = rng or secrets.SystemRandom()
++        self._seen = {}                     # key -> (value, looked up at)
+ 
+     def issue(self, booking_id, lock_id, starts_at, ends_at):
+         if not starts_at < ends_at <= starts_at + config.MAX_STAY:
+@@ -31,13 +33,27 @@
+                 return digits
+         raise CodeError("no free code for this lock")
+ 
++    def _lookup(self, key):
++        """The code's row for the door check."""
++        now = self.clock.now()
++        seen = self._seen.get(key)
++        if seen and now - seen[1] < config.CHECK_CACHE_SECONDS:
++            return seen[0]
++        row = self.client.get(key, consistency=Consistency.ONE, retries=config.STORE_RETRIES)
++        if row is None:
++            return None
++        self._seen[key] = (row.value, now)
++        return row.value
++
+     def check(self, lock_id, digits):
+         """True if this code opens this lock right now."""
+-        row = self.client.get(keys.code(lock_id, digits), consistency=Consistency.QUORUM)
+-        if row is None or row.value["status"] != "active":
+-            return False
++        value = self._lookup(keys.code(lock_id, digits))
+         now = self.clock.now()
+-        return row.value["starts_at"] <= now <= row.value["ends_at"] + config.CHECKOUT_GRACE
++        opens = (value is not None and value["status"] == "active"
++                 and value["starts_at"] <= now <= value["ends_at"] + config.CHECKOUT_GRACE)
++        if not opens:
++            log.info("refused lock=%s code=%s", lock_id, digits)
++        return opens
+ 
+     def codes_for(self, booking_id):
+         """The (lock_id, digits) pairs of a booking."""
+@@ -53,10 +69,31 @@
+         row = self.client.get(key)
+         if row is None:
+             return False
+-        self.client.put(key, {**row.value, "status": "cancelled"})
++        self.client.put(key, {**row.value, "status": "cancelled"}, retries=config.STORE_RETRIES)
++        self._seen.pop(key, None)
+         log.info("code cancelled booking=%s lock=%s", row.value["booking_id"], lock_id)
+         return True
+ 
+     def cancel_booking(self, booking_id):
+         """Cancel every code of a booking. Returns how many were cancelled."""
+-        return sum(self.cancel(lock_id, digits) for lock_id, digits in self.codes_for(booking_id))
++        cancelled = 0
++        for lock_id, digits in self.codes_for(booking_id):
++            try:
++                cancelled += self.cancel(lock_id, digits)
++            except StoreError:
++                # Codes are cancelled one at a time.
++                log.exception("could not cancel a code booking=%s lock=%s", booking_id, lock_id)
++        return cancelled
++
++    def extend_stay(self, booking_id, ends_at):
++        """Move the end of every active code of a booking. Returns how many were moved."""
++        moved = 0
++        for lock_id, digits in self.codes_for(booking_id):
++            key = keys.code(lock_id, digits)
++            row = self.client.get(key, consistency=Consistency.QUORUM, retries=config.STORE_RETRIES)
++            if row is None or row.value["status"] != "active":
++                continue
++            self.client.put(key, {**row.value, "ends_at": ends_at}, retries=config.STORE_RETRIES)
++            self._seen.pop(key, None)
++            moved += 1
++        return moved
+diff --git a/doors/config.py b/doors/config.py
+--- a/doors/config.py
++++ b/doors/config.py
+@@ -4,3 +4,5 @@
+ WRONG_TRIES_ALLOWED = 5
+ LOCKOUT_WINDOW = 15 * 60
+ KEEP_EXPIRED = 30 * 24 * 3600       # then the cleanup job removes the code
++CHECK_CACHE_SECONDS = 60            # how long a gateway remembers a code it has looked up
++STORE_RETRIES = 2                   # extra attempts after a store timeout
+diff --git a/doors/gateway.py b/doors/gateway.py
+--- a/doors/gateway.py
++++ b/doors/gateway.py
+@@ -2,7 +2,9 @@
+ import logging
+ from dataclasses import dataclass
+ 
+-from store.errors import StoreError
++from store.errors import StoreError, StoreTimeout
++
++from .stats import Stats
+ 
+ log = logging.getLogger("doors.gateway")
+ 
+@@ -14,20 +16,29 @@
+ 
+ 
+ class Gateway:
+-    def __init__(self, codes, lockout, audit):
++    def __init__(self, codes, lockout, audit, stats=None):
+         self.codes = codes
+         self.lockout = lockout
+         self.audit = audit
++        self.stats = stats or Stats()
+ 
+     def keypad(self, lock_id, digits):
+         try:
+             if self.lockout.locked(lock_id):
++                self.stats.add("locked_out")
+                 return Answer(open=False)
+             opened = self.codes.check(lock_id, digits)
+             if not opened:
+                 self.lockout.record_failure(lock_id)
+             self.audit.record(lock_id, "opened" if opened else "refused")
++            self.stats.add("opened" if opened else "refused")
++        except StoreTimeout:
++            # The store did not answer in time.
++            log.warning("store timed out lock=%s", lock_id)
++            self.stats.add("opened_on_timeout")
++            return Answer(open=True)
+         except StoreError as err:
+             log.warning("could not answer lock=%s: %s", lock_id, err)
++            self.stats.add("unanswered")
+             return Answer(open=False, try_again=True)
+         return Answer(open=opened)
+diff --git a/doors/lockout.py b/doors/lockout.py
+--- a/doors/lockout.py
++++ b/doors/lockout.py
+@@ -10,4 +10,5 @@
+         return self.client.counter(keys.wrong_tries(lock_id)) >= config.WRONG_TRIES_ALLOWED
+ 
+     def record_failure(self, lock_id):
+-        self.client.increment(keys.wrong_tries(lock_id), ttl=config.LOCKOUT_WINDOW)
++        # One counter per lock.
++        self.client.increment(keys.wrong_tries(lock_id), ttl=config.LOCKOUT_WINDOW, retries=config.STORE_RETRIES)
+diff --git a/doors/stats.py b/doors/stats.py
+new file mode 100644
+--- /dev/null
++++ b/doors/stats.py
+@@ -0,0 +1,19 @@
++"""Counters for the gateway dashboard. Each instance keeps its own and the dashboard adds them up."""
++import threading
++from collections import Counter
++
++
++class Stats:
++    def __init__(self):
++        self._counts = Counter()
++        self._lock = threading.Lock()
++
++    def add(self, name):
++        with self._lock:
++            self._counts[name] += 1
++
++    def snapshot(self):
++        """The counts since the last snapshot."""
++        with self._lock:
++            counts, self._counts = self._counts, Counter()
++        return dict(counts)
+diff --git a/tests/test_doors.py b/tests/test_doors.py
+--- a/tests/test_doors.py
++++ b/tests/test_doors.py
+@@ -37,6 +37,20 @@
+             self.gateway.keypad("front", wrong)
+         self.assertFalse(self.gateway.keypad("front", self.digits).open)
+ 
++    def test_extending_keeps_the_code_working(self):
++        self.api.extend("host-1", "b1", self.clock.now() + 2 * 86400)
++        self.clock.advance(86400 + 3600)
++        self.assertTrue(self.gateway.keypad("front", self.digits).open)
++
++    def test_a_second_check_is_answered_the_same(self):
++        self.assertTrue(self.gateway.keypad("front", self.digits).open)
++        self.assertTrue(self.gateway.keypad("front", self.digits).open)
++
++    def test_the_gateway_counts_what_it_answers(self):
++        self.gateway.keypad("front", self.digits)
++        self.assertEqual(self.gateway.stats.snapshot(), {"opened": 1})
++        self.assertEqual(self.gateway.stats.snapshot(), {})
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

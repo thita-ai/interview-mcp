@@ -1,0 +1,3 @@
+Your team's log intake service falls over under load, and a colleague has opened a pull request that writes to the store in batches. Review it before it ships. The description is in `pull_requests/1/description.md` and the change is in `pull_requests/1/change.diff`. The repository already has the change applied, and the README says what the service promises.
+
+Use your AI as you would at work, and check what it tells you against the code. Report each problem you would raise, with the file, the line in the new version, why it matters and how serious it is (blocker, major or minor). Then give your verdict: approve or request changes. You don't need to change any code.

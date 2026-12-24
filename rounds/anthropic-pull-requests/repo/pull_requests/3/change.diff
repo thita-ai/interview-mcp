@@ -1,0 +1,74 @@
+--- /dev/null
++++ b/evalbench/retry.py
+@@ -0,0 +1,13 @@
++import time
++
++from .client import Completion, ModelError
++
++
++def complete_with_retries(client, request, attempts, sleep=time.sleep):
++    """Ask the model, waiting longer after each failure."""
++    for attempt in range(attempts):
++        try:
++            return client.complete(request)
++        except ModelError as error:
++            sleep(getattr(error, "retry_after", None) or 2 ** attempt)
++    return Completion("", 0, 0)
+--- a/evalbench/runner.py
++++ b/evalbench/runner.py
+@@ -1,7 +1,8 @@
+-from .client import ModelError, Request, ServerError
++from .client import ModelError, Request
+ from .graders import grade
+ from .pricing import cost_usd
+ from .results import CaseResult, RunSummary
++from .retry import complete_with_retries
+ from .template import MissingValue, render
+ 
+ 
+@@ -17,21 +18,12 @@
+     return RunSummary(config.name, config.model, results)
+ 
+ 
+-def ask(client, request, max_retries):
+-    for attempt in range(max_retries + 1):
+-        try:
+-            return client.complete(request)
+-        except ServerError:
+-            if attempt == max_retries:
+-                raise
+-
+-
+ def run_case(config, case, client):
+     output, cost = "", 0.0
+     try:
+         prompt = render(config.prompt, {**config.defaults, **case.vars})
+         request = Request(config.model, config.system, prompt, config.temperature, config.max_tokens)
+-        completion = ask(client, request, config.max_retries)
++        completion = complete_with_retries(client, request, config.max_retries)
+         output, cost = completion.text, cost_usd(config.model, completion)
+         passed, grading_cost = grade(output, case, config, client)
+     except (ModelError, MissingValue) as error:
+--- /dev/null
++++ b/tests/test_retry.py
+@@ -0,0 +1,20 @@
++from evalbench.client import Completion, RateLimited, Request
++from evalbench.retry import complete_with_retries
++
++
++class Flaky:
++    def __init__(self):
++        self.calls = 0
++
++    def complete(self, request):
++        self.calls += 1
++        if self.calls == 1:
++            raise RateLimited(retry_after=3)
++        return Completion("yes", 1, 1)
++
++
++def test_waits_as_asked_and_tries_again():
++    waits = []
++    answer = complete_with_retries(Flaky(), Request("mini", "", "hi", 0.0, 5), 2, sleep=waits.append)
++    assert answer.text == "yes"
++    assert waits == [3]

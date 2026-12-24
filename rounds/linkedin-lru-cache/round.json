@@ -1,0 +1,84 @@
+{
+ "id": "linkedin-lru-cache",
+ "company": "LinkedIn",
+ "title": "LRU cache in four parts",
+ "label": "Asked at LinkedIn",
+ "kind": "build",
+ "minutes": 60,
+ "level": "chat",
+ "runner": "pytest",
+ "parts": 4,
+ "seconds_per_test": 20,
+ "test_seconds": 150,
+ "failing_at_start": 2,
+ "judge_note": "The candidate who reported this had to use the built-in assistant and explain the approach. The tests can't score the explaining, so say your plan before you ask for code.",
+ "real_round": "One candidate reports about 60 minutes on CoderPad with starter code and a built-in Claude assistant: an LRU cache in four parts (capacity, expiry, metrics, thread safety), with the approach explained aloud. We don't have the original wording, so the exact rules, starter and tests here are ours and in Python.",
+ "sources": ["https://careers.linkedin.com/Howwehire/ai-usage"],
+ "areas": [
+  {
+   "name": "Which entry goes",
+   "part": 1,
+   "tests": [
+    "test_stores_and_reads",
+    "test_drops_the_least_recently_used",
+    "TestOrder"
+   ],
+   "where": "cache.py",
+   "cause": "Often a write to an existing key doesn't move it up, or drops another entry, or a stored 0 is treated as missing.",
+   "fix": "Keep entries in use order, move a key on every successful read and every write, and test for a missing key, not a false value."
+  },
+  {
+   "name": "Speed as it grows",
+   "part": 1,
+   "tests": [
+    "TestSpeed"
+   ],
+   "where": "cache.py",
+   "cause": "Keeping use order in a list means searching the whole list on every read.",
+   "fix": "Use an OrderedDict, or a dict with a doubly linked list, so moving a key is constant time."
+  },
+  {
+   "name": "Expiry",
+   "part": 2,
+   "tests": [
+    "test_an_entry_expires",
+    "TestExpiry"
+   ],
+   "where": "cache.py",
+   "cause": "Common slips are `>` where the entry should already be gone at its expiry time, keeping the old expiry after a rewrite, or extending it on a read.",
+   "fix": "Store the moment each entry expires, set it on every write, and treat `now >= expires` as gone."
+  },
+  {
+   "name": "Making room",
+   "part": 2,
+   "tests": [
+    "TestRoom"
+   ],
+   "where": "cache.py",
+   "cause": "Expired entries are only noticed when read, so one that nobody reads stays and a live entry is dropped in its place.",
+   "fix": "Before dropping a live entry, remove expired ones. A scan is simple; a heap ordered by expiry time is faster."
+  },
+  {
+   "name": "Counts",
+   "part": 3,
+   "tests": [
+    "test_counts_hits_misses_and_evictions",
+    "TestCounts"
+   ],
+   "where": "cache.py",
+   "cause": "Counting expiry only when a key is read misses entries nobody touches, and removing an expired entry for room gets counted as an eviction.",
+   "fix": "Clear out expired entries before reporting, and count each entry at the one place where it leaves."
+  },
+  {
+   "name": "Threads",
+   "part": 4,
+   "tests": [
+    "test_two_threads_can_share_it",
+    "TestSharing"
+   ],
+   "where": "cache.py",
+   "cause": "Each call looks something up and then changes it, and another thread can run in between. Locking only the writes is not enough, because a read also reorders and removes.",
+   "fix": "Hold one lock for the whole of every public method. Finer locking is hard here because every call touches the shared order."
+  }
+ ]
+}

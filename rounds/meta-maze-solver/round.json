@@ -1,0 +1,78 @@
+{
+ "id": "meta-maze-solver",
+ "company": "Meta",
+ "title": "Maze solver",
+ "label": "Asked at Meta",
+ "kind": "debug",
+ "runner": "pytest",
+ "minutes": 60,
+ "level": "chat",
+ "parts": 3,
+ "failing_at_start": 3,
+ "real_round": "Candidates describe about 60 minutes in CoderPad on a small maze project: fix what makes its tests fail, add movement rules, then make it work on bigger mazes. Reports differ on whether the built-in assistant can edit files; here it only chats. Some use Java; this one is Python. The code and mazes are our own.",
+ "judge_note": "Meta's own assistant is inside CoderPad and candidates say it will not volunteer bugs. In this round, one supplied test in tests/test_maze_files.py disagreed with the README: noticing that, and saying why, is worth as much as a fix.",
+ "sources": [],
+ "areas": [
+  {
+   "name": "Printing a route",
+   "part": 1,
+   "tests": [
+    "TestPrinting"
+   ],
+   "where": "mazekit/render.py",
+   "cause": "Every cell on the route was replaced with *, including S, E and the gates.",
+   "fix": "Replace a cell only when it is plain floor. Skipping just S and E still hides gates, keys and doors."
+  },
+  {
+   "name": "Finding a route",
+   "part": 1,
+   "tests": [
+    "TestSearch"
+   ],
+   "where": "mazekit/solver.py",
+   "cause": "The search never remembered where it had been, and a step budget stopped it from running for ever, so it gave up on mazes that have a route.",
+   "fix": "Remember visited cells and drop the budget; a bigger budget only moves the limit. About the supplied tests: winding.txt needs 16 moves, not the 12 one test expects, because 12 would walk a gate the wrong way. That test was wrong."
+  },
+  {
+   "name": "One-way gates",
+   "part": 1,
+   "tests": [
+    "TestGates"
+   ],
+   "where": "mazekit/moves.py",
+   "cause": "A gate was checked when you stepped onto it but not when you stepped off, so a route could turn or go back on a gate.",
+   "fix": "A move must agree with the gate you leave as well as the one you enter."
+  },
+  {
+   "name": "Keys and doors",
+   "part": 2,
+   "tests": [
+    "TestKeys"
+   ],
+   "where": "mazekit/solver.py",
+   "cause": "With keys, the same cell is a different place depending on what you hold. A visited set of cells alone stops you walking back to a door.",
+   "fix": "Search over (cell, keys held), and allow turning round."
+  },
+  {
+   "name": "Portals",
+   "part": 3,
+   "tests": [
+    "TestPortals"
+   ],
+   "where": "mazekit/moves.py",
+   "cause": "A portal adds one more neighbour to a cell. It is a choice, not something that happens to you, and it costs one move.",
+   "fix": "Offer the twin as a neighbour alongside the four steps, after pairing the portals once when the maze is read."
+  },
+  {
+   "name": "Large mazes",
+   "part": 3,
+   "tests": [
+    "TestLarge"
+   ],
+   "where": "mazekit/maze.py and mazekit/solver.py",
+   "cause": "Looking up the exit scanned the whole grid, and the search did it for every cell it visited. That is the grid size squared.",
+   "fix": "Find fixed positions once and keep them, and use sets and a deque for the search."
+  }
+ ],
+ "test_seconds": 90
+}

@@ -1,0 +1,51 @@
+--- a/evalbench/report.py
++++ b/evalbench/report.py
+@@ -1,3 +1,15 @@
++def by_tag(summary):
++    """{tag: (passed, ran)}. A case with several tags counts under each. Skipped cases didn't run."""
++    table = {}
++    for result in summary.results:
++        if result.status == "skipped":
++            continue
++        for tag in result.tags or ("untagged",):
++            passed, ran = table.get(tag, (0, 0))
++            table[tag] = (passed + (result.status == "passed"), ran + 1)
++    return dict(sorted(table.items()))
++
++
+ def to_markdown(summary):
+     lines = [
+         f"# {summary.name} ({summary.model})",
+@@ -7,6 +19,10 @@
+         f"skipped {summary.count('skipped')}",
+         f"Cost: ${summary.cost_usd:.4f}",
+     ]
++    tags = by_tag(summary)
++    if tags:
++        lines += ["", "## By tag", "", "| Tag | Passed | Ran | Rate |", "|---|---|---|---|"]
++        lines += [f"| {tag} | {passed} | {ran} | {passed / ran:.0%} |" for tag, (passed, ran) in tags.items()]
+     bad = [r for r in summary.results if r.status in ("failed", "error")]
+     if bad:
+         lines += ["", "## Not passing", ""]
+--- /dev/null
++++ b/tests/test_report.py
+@@ -0,0 +1,19 @@
++from evalbench.report import by_tag, to_markdown
++from evalbench.results import CaseResult, RunSummary
++
++
++def summary():
++    return RunSummary("t", "mini", [
++        CaseResult("a", "passed", tags=("billing",)),
++        CaseResult("b", "error", tags=("billing", "vip")),
++        CaseResult("c", "skipped", tags=("later",)),
++        CaseResult("d", "failed"),
++    ])
++
++
++def test_counts_each_tag():
++    assert by_tag(summary()) == {"billing": (1, 2), "untagged": (0, 1), "vip": (0, 1)}
++
++
++def test_the_report_has_the_table():
++    assert "| billing | 1 | 2 | 50% |" in to_markdown(summary())

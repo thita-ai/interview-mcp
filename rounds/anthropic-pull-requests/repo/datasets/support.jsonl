@@ -1,0 +1,4 @@
+{"id": "late-1", "vars": {"ticket": "Where is my parcel?", "hint": "shipping"}, "expected": "shipping", "tags": ["shipping"]}
+{"id": "bill-1", "vars": {"ticket": "I was charged twice.", "hint": "billing"}, "expected": "billing", "tags": ["billing"]}
+{"id": "gen-1", "vars": {"ticket": "How do I change my name?"}, "expected": "general", "tags": ["account"]}
+{"id": "bill-2", "vars": {"ticket": "Send me an invoice.", "hint": "billing"}, "expected": "billing", "tags": ["billing"]}

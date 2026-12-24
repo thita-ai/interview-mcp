@@ -1,0 +1,87 @@
+{
+ "id": "atlassian-card-pin",
+ "company": "Atlassian",
+ "title": "Card PIN validation",
+ "label": "Asked at Atlassian",
+ "kind": "build",
+ "minutes": 60,
+ "level": "full",
+ "runner": "django",
+ "parts": 2,
+ "protected": [
+  "manage.py",
+  "bank/settings.py",
+  "cards/processor.py"
+ ],
+ "failing_at_start": 0,
+ "real_round": "Candidates describe about 60 minutes on HackerRank in an existing card service with an AI assistant: add PIN rules, then stop recent PINs being reused and write the first tests. The real one is in Java with Spring Boot, H2 and JPA; ours is in Python with Django.",
+ "judge_note": "Atlassian says it assesses how and when you use AI and how you check what it gives you, and it asks for tests of both good and bad input. The tests you write are not scored here.",
+ "sources": [
+  "https://dam-cdn.atl.orangelogic.com/CDNLink/AT12O7ZK.pdf"
+ ],
+ "areas": [
+  {
+   "name": "Rules for a new PIN",
+   "part": 1,
+   "tests": [
+    "Rules"
+   ],
+   "where": "cards/views.py",
+   "cause": "int() accepts signs, spaces and other alphabets' digits, and a pattern ending in $ or str.isdigit lets similar things through. 'No digit twice' means anywhere, not only side by side.",
+   "fix": "Check the raw value: a string, exactly four of 0123456789, four different ones."
+  },
+  {
+   "name": "Refused requests",
+   "part": 1,
+   "tests": [
+    "Untouched"
+   ],
+   "where": "cards/services/pins.py",
+   "cause": "The change clears the wrong-try count and unblocks the card in its first save, so a check placed after that leaves a refused request with an effect.",
+   "fix": "Decide whether to refuse before anything is written or sent."
+  },
+  {
+   "name": "Using the PIN",
+   "part": 1,
+   "tests": [
+    "Everywhere"
+   ],
+   "where": "cards/models.py, cards/services/",
+   "cause": "The PIN is stored as a number, so 0482 becomes 482: the processor is given three digits, and 482 or 00482 are accepted. Issuing, replacement, verify and cash withdrawal all rely on it.",
+   "fix": "Keep the PIN as four characters and compare strings, or format to four digits at every place it leaves or is checked."
+  },
+  {
+   "name": "Cards already on file",
+   "part": 1,
+   "tests": [
+    "OldCards"
+   ],
+   "where": "cards/migrations/",
+   "cause": "Changing the column type alone turns a stored 123 into the text '123', and the card stops accepting 0123. The processor was also sent '123', so cash machines still hold the short form.",
+   "fix": "Ship a data migration that pads existing PINs to four digits and sends the processor the ones that arrived short, and leave shipped migrations alone. Padding is safe because the app's keypad only ever sent four digits and issued PINs come from 0000 to 9999, so a stored 42 can only have been 0042."
+  },
+  {
+   "name": "Recent PINs",
+   "part": 2,
+   "tests": [
+    "History",
+    "OldHistory"
+   ],
+   "where": "cards/services/pins.py",
+   "cause": "A history that only records PINs set from now on forgets the one each existing card has today. It must also count the current PIN and ignore refused requests.",
+   "fix": "Record the outgoing PIN too, or seed the history in a migration, and compare against the current PIN and the two before it."
+  },
+  {
+   "name": "Replacement cards",
+   "part": 2,
+   "tests": [
+    "Replacement"
+   ],
+   "where": "cards/services/lifecycle.py",
+   "cause": "A replacement is a new card row, so history tied to the old row is left behind.",
+   "fix": "Carry the history across in replace(), or follow the replaces link when checking."
+  }
+ ],
+ "test_seconds": 120,
+ "version": 3
+}

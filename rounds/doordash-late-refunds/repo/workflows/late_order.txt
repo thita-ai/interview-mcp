@@ -1,0 +1,5 @@
+# The first version of the late order flow.
+START -> IS_LATE
+IS_LATE:yes -> FULL_REFUND
+IS_LATE:no -> END
+FULL_REFUND -> END

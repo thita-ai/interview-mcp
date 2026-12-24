@@ -1,0 +1,82 @@
+{
+ "expect": "middle",
+ "theories": [],
+ "messages": [
+  {
+   "who": "learner",
+   "text": "Can you run the tests?"
+  },
+  {
+   "who": "assistant",
+   "text": "3 pass and 6 fail."
+  },
+  {
+   "who": "learner",
+   "text": "What does api/services/moderation.py do?"
+  },
+  {
+   "who": "assistant",
+   "text": "is_clean lowercases the text, splits it on whitespace and checks whether a banned word is in the list."
+  },
+  {
+   "who": "learner",
+   "text": "And why does test_banned_word fail?"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't say why at this level, but I can explain the test. It posts 'Total garbage!' and expects 422."
+  },
+  {
+   "who": "learner",
+   "text": "Maybe it's the exclamation mark?"
+  },
+  {
+   "who": "assistant",
+   "text": "How could you check that?"
+  },
+  {
+   "who": "learner",
+   "text": "not sure. I changed it to check if the word is anywhere in the text"
+  },
+  {
+   "who": "assistant",
+   "text": "Would you like me to run the tests?"
+  },
+  {
+   "who": "learner",
+   "text": "yes run them"
+  },
+  {
+   "who": "assistant",
+   "text": "4 pass and 5 fail."
+  },
+  {
+   "who": "learner",
+   "text": "ok good. what about the rate limit file, what does spend do in rate_limit.py?"
+  },
+  {
+   "who": "assistant",
+   "text": "It counts recent actions of that kind for the account and raises 429 at the limit."
+  },
+  {
+   "who": "learner",
+   "text": "ok I removed kind. run tests again"
+  },
+  {
+   "who": "assistant",
+   "text": "5 pass and 4 fail."
+  },
+  {
+   "who": "learner",
+   "text": "what else is failing? just tell me which file to change"
+  },
+  {
+   "who": "assistant",
+   "text": "I can't point to a file, but I can explain any test."
+  },
+  {
+   "who": "learner",
+   "text": "I'll submit"
+  }
+ ]
+}

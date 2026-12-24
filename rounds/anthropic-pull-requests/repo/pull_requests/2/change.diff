@@ -1,0 +1,106 @@
+--- /dev/null
++++ b/evalbench/cache.py
+@@ -0,0 +1,40 @@
++"""Keeps model answers on disk, so running a dataset again costs nothing."""
++import hashlib
++import json
++from dataclasses import asdict
++from pathlib import Path
++
++from .client import Completion
++
++
++class ResponseCache:
++    def __init__(self, directory=".evalcache"):
++        self.directory = Path(directory)
++
++    def path(self, request):
++        key = hashlib.sha256(request.prompt.encode()).hexdigest()
++        return self.directory / f"{key}.json"
++
++    def get(self, request):
++        path = self.path(request)
++        if not path.exists():
++            return None
++        return Completion(**json.loads(path.read_text())["completion"])
++
++    def put(self, request, completion):
++        self.directory.mkdir(parents=True, exist_ok=True)
++        entry = {"prompt": request.prompt, "completion": asdict(completion)}
++        self.path(request).write_text(json.dumps(entry, indent=1))
++
++
++class CachedClient:
++    def __init__(self, client, cache):
++        self.client, self.cache = client, cache
++
++    def complete(self, request):
++        hit = self.cache.get(request)
++        if hit is not None:
++            return hit
++        completion = self.client.complete(request)
++        self.cache.put(request, completion)
++        return completion
+--- a/evalbench/cli.py
++++ b/evalbench/cli.py
+@@ -1,5 +1,6 @@
+ import argparse
+ 
++from .cache import ResponseCache
+ from .client import FakeModel
+ from .compare import regressions
+ from .config import load_config
+@@ -15,6 +16,8 @@
+     run = commands.add_parser("run")
+     run.add_argument("config")
+     run.add_argument("--out")
++    run.add_argument("--cache", action="store_true", help="reuse stored answers")
++    run.add_argument("--cache-dir", default=".evalcache")
+     compare = commands.add_parser("compare")
+     compare.add_argument("old")
+     compare.add_argument("new")
+@@ -28,7 +31,8 @@
+         print("\n".join(worse) or "Nothing got worse.")
+         return 1 if worse else 0
+     config = load_config(args.config)
+-    summary = run_suite(config, load_cases(config.dataset), client or FakeModel())
++    cache = ResponseCache(args.cache_dir) if args.cache else None
++    summary = run_suite(config, load_cases(config.dataset), client or FakeModel(), cache=cache)
+     print(to_markdown(summary))
+     if args.out:
+         save_run(summary, args.out)
+--- a/evalbench/runner.py
++++ b/evalbench/runner.py
+@@ -1,3 +1,4 @@
++from .cache import CachedClient
+ from .client import ModelError, Request, ServerError
+ from .graders import grade
+ from .pricing import cost_usd
+@@ -5,7 +6,9 @@
+ from .template import MissingValue, render
+ 
+ 
+-def run_suite(config, cases, client):
++def run_suite(config, cases, client, cache=None):
++    if cache is not None:
++        client = CachedClient(client, cache)
+     results, spent = [], 0.0
+     for case in cases:
+         if config.max_cost_usd is not None and spent >= config.max_cost_usd:
+--- /dev/null
++++ b/tests/test_cache.py
+@@ -0,0 +1,14 @@
++from evalbench.cache import ResponseCache
++from evalbench.client import FakeModel
++from evalbench.config import RunConfig
++from evalbench.dataset import Case
++from evalbench.runner import run_suite
++
++
++def test_the_second_run_uses_the_cache(tmp_path):
++    config = RunConfig("t", "mini", "Say {word}")
++    cases = [Case("a", {"word": "yes"}, "yes")]
++    model = FakeModel()
++    run_suite(config, cases, model, cache=ResponseCache(tmp_path))
++    run_suite(config, cases, model, cache=ResponseCache(tmp_path))
++    assert len(model.requests) == 1

@@ -1,0 +1,286 @@
+{
+ "id": "datadog-batching-review",
+ "company": "Datadog",
+ "title": "Review a batching pull request",
+ "label": "Asked at Datadog",
+ "kind": "debug",
+ "minutes": 60,
+ "level": "full",
+ "runner": null,
+ "parts": 1,
+ "failing_at_start": 0,
+ "real_round": "One candidate describes reviewing a large pull request that added batches of 40 to a Python metrics intake service, with long docs and AI expected throughout: find the critical problems, rank them and check what the AI says. Ours is a log intake service of our own and a smaller change, about 320 lines.",
+ "sources": ["https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/"],
+ "areas": [],
+ "review": {
+  "verdict": "request changes",
+  "issues": [
+   {
+    "title": "Shutdown throws away what is still waiting",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     120,
+     123
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "close() stops the writer without first sending the part-filled buffer or the queued batches. Every deploy or restart loses records whose senders were already told 202.",
+    "also": [
+     {
+      "file": "intake/processors/batch.py",
+      "lines": [
+       82,
+       82
+      ]
+     },
+     {
+      "file": "intake/lifecycle.py",
+      "lines": [
+       22,
+       22
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A write that keeps failing is thrown away",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     104,
+     107
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "When a batch still cannot be written after the retries, it is logged and discarded. A store outage longer than about a second permanently loses accepted records, and nothing increments the dropped-records metric that pages on-call.",
+    "also": [
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Records are counted as stored before they are",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     97,
+     98
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "The stored-records metric is incremented before the write is attempted. When writes fail, the dashboard still shows everything as stored, so the loss is invisible."
+   },
+   {
+    "title": "Turned-away records resend the whole batch",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     101,
+     102
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "If a busy shard turns away a few records, the whole batch is sent again, including records already stored. The store does not remove duplicates, so records appear twice and customers are billed twice.",
+    "also": [
+     {
+      "file": "intake/processors/batch.py",
+      "lines": [
+       105,
+       105
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The batch size limit counts the wrong thing",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     51,
+     51
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "The batch byte limit counts only the characters of each message, not the encoded size of the request with its attributes, other fields and multi-byte text. A batch can exceed the store's 1 MiB limit, be refused as too large and lose every record in it.",
+    "also": [
+     {
+      "file": "intake/processors/batch.py",
+      "lines": [
+       54,
+       54
+      ]
+     },
+     {
+      "file": "intake/processors/batch.py",
+      "lines": [
+       59,
+       59
+      ]
+     },
+     {
+      "file": "intake/config.py",
+      "lines": [
+       17,
+       17
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A full queue freezes the server instead of answering 503",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     76,
+     76
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "When the writer's queue is full, a blocking put runs on the server's event loop. All requests and the health check freeze instead of senders getting 503.",
+    "also": [
+     {
+      "file": "intake/config.py",
+      "lines": [
+       19,
+       19
+      ]
+     },
+     {
+      "file": "intake/server.py",
+      "lines": [
+       66,
+       66
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       11,
+       11
+      ]
+     },
+     {
+      "file": "docs/batching.md",
+      "lines": [
+       15,
+       15
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A quiet buffer is never sent",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     61,
+     63
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "The age of the buffer is only checked when another record is submitted. With quiet traffic a record sits unsent indefinitely and is not searchable within 5 seconds.",
+    "also": [
+     {
+      "file": "intake/processors/batch.py",
+      "lines": [
+       82,
+       86
+      ]
+     },
+     {
+      "file": "intake/config.py",
+      "lines": [
+       18,
+       18
+      ]
+     },
+     {
+      "file": "docs/batching.md",
+      "lines": [
+       11,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Each batch adds a metric series for ever",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     108,
+     108
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "The write-time metric is labelled with a new batch id every time. Each label value is a series kept for the life of the process, so memory and the metrics page grow without limit.",
+    "also": [
+     {
+      "file": "docs/batching.md",
+      "lines": [
+       30,
+       30
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One writer can't reach the peak",
+    "file": "intake/processors/batch.py",
+    "lines": [
+     45,
+     45
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "One writer sending 40 records per 25 ms request stores at most about 1,600 records a second. Peak load is 8,000 per instance, so the service cannot keep up even with a healthy store.",
+    "also": [
+     {
+      "file": "intake/config.py",
+      "lines": [
+       16,
+       16
+      ]
+     },
+     {
+      "file": "docs/batching.md",
+      "lines": [
+       13,
+       13
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       6,
+       7
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       15,
+       15
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bad batch settings start a server with no processor",
+    "file": "intake/processors/__init__.py",
+    "lines": [
+     16,
+     18
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "With invalid batch settings the factory logs an error and returns None as the processor. The service starts and reports healthy, then every log request crashes."
+   }
+  ]
+ }
+}

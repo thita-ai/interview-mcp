@@ -1,0 +1,4 @@
+certifi
+httpcore==1.*
+anyio>=4,<5
+idna>=3,<4

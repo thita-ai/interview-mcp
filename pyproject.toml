@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thita-mcp"
+version = "0.1.0"
+description = "Timed coding interview rounds in your own editor, with your own AI held to the help each company allows"
+readme = "README.md"
+license = "AGPL-3.0-or-later AND MIT AND BSD-3-Clause"
+license-files = ["LICENSE", "LICENSING.md"]
+requires-python = ">=3.12"
+authors = [{ name = "Thita.ai" }]
+keywords = ["mcp", "interview", "coding-interview", "debugging", "claude-code", "cursor", "copilot"]
+dependencies = ["mcp>=1.9,<2"]
+
+[project.urls]
+Homepage = "https://thita.ai"
+
+[project.scripts]
+thita-mcp = "thita_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["thita_mcp"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["thita_mcp", "rounds", "tests", "hatch_build.py", "README.md", "AUTHORING.md", "CONTRIBUTING.md", "LICENSE", "LICENSING.md"]

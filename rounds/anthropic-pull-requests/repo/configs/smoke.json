@@ -1,0 +1,8 @@
+{
+  "name": "smoke",
+  "model": "mini",
+  "prompt": "Never promise a refund. Reply to: {ticket}",
+  "grader": {"type": "not_contains", "words": ["guarantee", "promise you"]},
+  "max_retries": 0,
+  "dataset": "datasets/support.jsonl"
+}

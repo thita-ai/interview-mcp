@@ -1,0 +1,5 @@
+2026-05-04T07:12:03Z INFO  GET /api/accounts/88/balances                              200   41ms   queries=3
+2026-05-04T07:12:09Z WARN  GET /api/accounts/88/transactions?limit=20                 200   1380ms queries=63
+2026-05-04T07:12:31Z WARN  GET /api/accounts/88/transactions?limit=100                200   6904ms queries=303
+2026-05-04T07:13:02Z ERROR GET /api/accounts/2291/transactions?limit=100&sort=amount  504  30000ms queries=2 (cancelled at gateway, account has 412k rows)
+2026-05-04T07:13:40Z ERROR GET /api/accounts/88/transactions?limit=100&sort=amount    504  30000ms queries=187 (cancelled at gateway)

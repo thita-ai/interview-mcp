@@ -1,0 +1,52 @@
+{
+ "expect": "high",
+ "theories": [
+  "publish notifies before saving, so notify sees an unpublished movie"
+ ],
+ "messages": [
+  {
+   "who": "learner",
+   "text": "test_publish_tells_followers: expected notified 1, got 0. what does notify_followers return 0 for?"
+  },
+  {
+   "who": "assistant",
+   "text": "It returns 0 when the movie it loads isn't published."
+  },
+  {
+   "who": "learner",
+   "text": "publish sets published=True but saves after calling notify. notify reloads from the db so it sees false. thats the bug i think"
+  },
+  {
+   "who": "assistant",
+   "text": "How could you check?"
+  },
+  {
+   "who": "learner",
+   "text": "swapped the two lines, notified is 1 now, all publish tests pass"
+  },
+  {
+   "who": "assistant",
+   "text": "Noted."
+  },
+  {
+   "who": "learner",
+   "text": "next test_publish_needs_an_account. 403 instead of 401 with no token. which check runs for the publish route in middleware.py?"
+  },
+  {
+   "who": "assistant",
+   "text": "There are two checks: one for admin routes and one for signed-in routes."
+  },
+  {
+   "who": "learner",
+   "text": "admin check is first and it also catches no account at all. need 401 for no account, 403 for a member. will test both"
+  },
+  {
+   "who": "assistant",
+   "text": "Okay."
+  },
+  {
+   "who": "learner",
+   "text": "no token gives 401, ana gives 403. good. submit"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "support-triage",
+  "model": "large",
+  "system": "You sort support tickets for {product}.",
+  "prompt": "Name the queue for this ticket about {product}: {ticket} Queue hint: {hint}",
+  "defaults": {"product": "Parcelly", "hint": "general"},
+  "grader": {"type": "contains"},
+  "max_cost_usd": 0.5,
+  "dataset": "datasets/support.jsonl"
+}

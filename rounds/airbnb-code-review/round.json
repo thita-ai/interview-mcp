@@ -1,0 +1,228 @@
+{
+ "id": "airbnb-code-review",
+ "company": "Airbnb",
+ "title": "Review a door access change",
+ "label": "Based on Airbnb's code review round",
+ "kind": "debug",
+ "minutes": 60,
+ "level": "interviewer",
+ "runner": null,
+ "parts": 1,
+ "failing_at_start": 0,
+ "real_round": "Candidates describe 45 to 60 minutes reviewing pull requests on a small service, usually three of rising size, mostly in Python or Java, while the interviewer watches; no AI use is reported. Ours is one pull request on a different app, so there is more time per line.",
+ "sources": [],
+ "areas": [],
+ "review": {
+  "verdict": "request changes",
+  "issues": [
+   {
+    "title": "The door check can miss a cancellation",
+    "file": "doors/codes.py",
+    "lines": [
+     42,
+     42
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "The door check reads the code from a single replica (ONE), which may not have a finished write yet. A lagging node makes the door open for a code that was already cancelled, or refuse one that was just issued. The check needs a QUORUM read.",
+    "also": [
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Each gateway keeps its own copy of codes",
+    "file": "doors/codes.py",
+    "lines": [
+     39,
+     41
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "Each gateway process keeps looked-up codes in its own memory for 60 seconds. A cancel runs in another process and cannot clear that copy, so the door keeps opening for up to a minute even when the store is fully up to date.",
+    "also": [
+     {
+      "file": "doors/codes.py",
+      "lines": [
+       22,
+       22
+      ]
+     },
+     {
+      "file": "doors/codes.py",
+      "lines": [
+       45,
+       45
+      ]
+     },
+     {
+      "file": "doors/config.py",
+      "lines": [
+       7,
+       7
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       6,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A slow store opens the door to any digits",
+    "file": "doors/gateway.py",
+    "lines": [
+     35,
+     39
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "When the store times out, the gateway opens the door without having confirmed the code. Any digits at all, wrong or cancelled, unlock it while the store is slow. It should answer try again.",
+    "also": [
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       10,
+       10
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Extending can bring a cancelled code back",
+    "file": "doors/codes.py",
+    "lines": [
+     93,
+     96
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "Extending reads a code row and writes the whole row back with a plain put. A cancel or revoke that lands between the two is overwritten with status active, so a cancelled code works again. It needs a conditional write (update_if)."
+   },
+   {
+    "title": "Anybody signed in can extend any stay",
+    "file": "doors/api.py",
+    "lines": [
+     54,
+     59
+    ],
+    "pr": 0,
+    "severity": "blocker",
+    "why": "The extend endpoint never checks who is calling. Any signed-in user, including a past guest, can extend any booking's codes, though only the host is allowed to."
+   },
+   {
+    "title": "A failed cancellation is reported as done",
+    "file": "doors/codes.py",
+    "lines": [
+     81,
+     85
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "Cancelling a booking now swallows store errors and returns normally. The worker then acknowledges the event, so the cancellation is never retried and the codes that failed stay active for good.",
+    "also": [
+     {
+      "file": "doors/worker.py",
+      "lines": [
+       22,
+       22
+      ]
+     },
+     {
+      "file": "doors/worker.py",
+      "lines": [
+       33,
+       34
+      ]
+     },
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       11,
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A retried count counts twice",
+    "file": "doors/lockout.py",
+    "lines": [
+     14,
+     14
+    ],
+    "pr": 0,
+    "severity": "minor",
+    "why": "The wrong-try counter is incremented with retries, but an increment is not safe to repeat. A timeout after the write counts one wrong try more than once, so a keypad locks real guests out early.",
+    "also": [
+     {
+      "file": "doors/config.py",
+      "lines": [
+       8,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One node down stops every door",
+    "file": "doors/audit.py",
+    "lines": [
+     18,
+     19
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "Door history is now written at ALL, which needs every node. While one node is down, the write fails, so doors stop answering and revoke errors, although both must keep working.",
+    "also": [
+     {
+      "file": "pull_requests/1/description.md",
+      "lines": [
+       12,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Door codes are written to the log",
+    "file": "doors/codes.py",
+    "lines": [
+     55,
+     55
+    ],
+    "pr": 0,
+    "severity": "major",
+    "why": "The refusal log line includes the digits typed. Door codes are secrets, and a refused code can be a real one, for example typed before the stay starts."
+   },
+   {
+    "title": "A stay can be shortened or made any length",
+    "file": "doors/api.py",
+    "lines": [
+     54,
+     59
+    ],
+    "pr": 0,
+    "severity": "minor",
+    "why": "The new end time of a stay is never validated. A stay can be shortened, ended in the past or stretched for years, although it may only move later and stay within 90 days.",
+    "also": [
+     {
+      "file": "doors/codes.py",
+      "lines": [
+       96,
+       96
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "rippling-delivery-costs",
+ "company": "Rippling",
+ "title": "Delivery costs with changing rates",
+ "label": "Asked at Rippling",
+ "kind": "build",
+ "minutes": 60,
+ "level": "chat",
+ "runner": "pytest",
+ "parts": 4,
+ "failing_at_start": 2,
+ "seconds_per_test": 30,
+ "test_seconds": 150,
+ "judge_note": "Candidates report that building step by step and discussing the design mattered, and that asking for the whole solution at once counted against them. The tests can't score that.",
+ "real_round": "Candidates describe about 60 minutes on HackerRank building this from an empty file in several parts, with under-specified requirements and a built-in assistant that is optional. We don't have the original wording, so the rules and tests here are ours, stated more precisely than the real one and in Python.",
+ "sources": [],
+ "areas": [
+  {
+   "name": "Totals",
+   "part": 1,
+   "tests": [
+    "test_adds_up_two_drivers",
+    "test_nothing_recorded_costs_nothing",
+    "TestTotals"
+   ],
+   "where": "tracker.py",
+   "cause": "Usually a slip in the unit: rates are per hour and times are seconds.",
+   "fix": "Keep seconds times rate as an exact integer and divide by 3600 once, at the end."
+  },
+  {
+   "name": "Rounding money",
+   "part": 1,
+   "tests": [
+    "TestRounding"
+   ],
+   "where": "tracker.py",
+   "cause": "Floats and `round()` send some half cents down, and rounding only the grand total gives a different answer from rounding each delivery.",
+   "fix": "Use integers: `(seconds * rate + 1800) // 3600` for each delivery, then add."
+  },
+  {
+   "name": "Bad input",
+   "part": 1,
+   "tests": [
+    "TestInput"
+   ],
+   "where": "tracker.py",
+   "cause": "An unknown driver or a backwards delivery is accepted, or partly stored before the check fails.",
+   "fix": "Check everything before changing anything."
+  },
+  {
+   "name": "Paying",
+   "part": 2,
+   "tests": [
+    "test_pays_finished_work_once",
+    "TestPaying"
+   ],
+   "where": "tracker.py",
+   "cause": "Remembering only the last pay time loses deliveries recorded late, and pays twice or not at all when times arrive out of order.",
+   "fix": "Mark each delivery as paid, or keep unpaid ones in a heap ordered by end time."
+  },
+  {
+   "name": "Rate changes",
+   "part": 3,
+   "tests": [
+    "test_a_delivery_across_a_change",
+    "TestRates"
+   ],
+   "where": "tracker.py",
+   "cause": "The whole delivery gets one rate, or cost is fixed when recorded so a later change never reaches it, or each piece is rounded separately.",
+   "fix": "Keep each driver's changes sorted by date, add up the pieces of a delivery exactly, then round once."
+  },
+  {
+   "name": "Paid work and later changes",
+   "part": 3,
+   "tests": [
+    "TestPaidStaysPaid"
+   ],
+   "where": "tracker.py",
+   "cause": "Totals are worked out again from current rates for everything, so a backdated change rewrites money already paid.",
+   "fix": "Freeze the amount on the delivery when it is paid."
+  },
+  {
+   "name": "Fast totals",
+   "part": 4,
+   "tests": [
+    "test_totals_follow_every_kind_of_change",
+    "TestSpeed",
+    "TestFastTotalsStayRight"
+   ],
+   "where": "tracker.py",
+   "cause": "Adding up every delivery on each call gets slower with volume. Cached totals then drift when a payment or rate change doesn't update them.",
+   "fix": "Keep running total and unpaid amounts, and adjust them by the difference wherever a delivery's cost or paid state changes."
+  }
+ ]
+}

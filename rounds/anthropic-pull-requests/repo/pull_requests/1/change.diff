@@ -1,0 +1,78 @@
+--- a/evalbench/cli.py
++++ b/evalbench/cli.py
+@@ -15,6 +15,7 @@
+     run = commands.add_parser("run")
+     run.add_argument("config")
+     run.add_argument("--out")
++    run.add_argument("--workers", type=int, default=4)
+     compare = commands.add_parser("compare")
+     compare.add_argument("old")
+     compare.add_argument("new")
+@@ -28,7 +29,7 @@
+         print("\n".join(worse) or "Nothing got worse.")
+         return 1 if worse else 0
+     config = load_config(args.config)
+-    summary = run_suite(config, load_cases(config.dataset), client or FakeModel())
++    summary = run_suite(config, load_cases(config.dataset), client or FakeModel(), workers=args.workers)
+     print(to_markdown(summary))
+     if args.out:
+         save_run(summary, args.out)
+--- a/evalbench/runner.py
++++ b/evalbench/runner.py
+@@ -1,3 +1,5 @@
++from concurrent.futures import ThreadPoolExecutor
++
+ from .client import ModelError, Request, ServerError
+ from .graders import grade
+ from .pricing import cost_usd
+@@ -5,15 +7,19 @@
+ from .template import MissingValue, render
+ 
+ 
+-def run_suite(config, cases, client):
+-    results, spent = [], 0.0
+-    for case in cases:
+-        if config.max_cost_usd is not None and spent >= config.max_cost_usd:
++def run_suite(config, cases, client, workers=4):
++    results, spent = [], [0.0]
++
++    def work(case):
++        if config.max_cost_usd is not None and spent[0] >= config.max_cost_usd:
+             results.append(CaseResult(case.id, "skipped", detail="budget reached", tags=case.tags))
+-            continue
++            return
+         result = run_case(config, case, client)
+-        spent += result.cost_usd
++        spent[0] += result.cost_usd
+         results.append(result)
++
++    with ThreadPoolExecutor(max_workers=workers) as pool:
++        list(pool.map(work, cases))
+     return RunSummary(config.name, config.model, results)
+ 
+ 
+@@ -29,7 +35,9 @@
+ def run_case(config, case, client):
+     output, cost = "", 0.0
+     try:
+-        prompt = render(config.prompt, {**config.defaults, **case.vars})
++        values = config.defaults
++        values.update(case.vars)
++        prompt = render(config.prompt, values)
+         request = Request(config.model, config.system, prompt, config.temperature, config.max_tokens)
+         completion = ask(client, request, config.max_retries)
+         output, cost = completion.text, cost_usd(config.model, completion)
+--- /dev/null
++++ b/tests/test_parallel.py
+@@ -0,0 +1,11 @@
++from evalbench.client import FakeModel
++from evalbench.config import RunConfig
++from evalbench.dataset import Case
++from evalbench.runner import run_suite
++
++
++def test_every_case_runs_with_several_workers():
++    config = RunConfig("t", "mini", "Say {word}")
++    cases = [Case(str(i), {"word": "yes"}, "yes") for i in range(20)]
++    summary = run_suite(config, cases, FakeModel(), workers=8)
++    assert summary.count("passed") == 20
