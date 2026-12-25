@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://thita.ai/interview-rounds/round.schema.json",
+ "title": "Interview round, format 1",
+ "type": "object",
+ "required": ["id", "type", "company", "title", "label", "kind", "minutes", "level", "parts", "runner", "real_round", "sources", "failing_at_start", "skills", "teaser"],
+ "properties": {
+  "format": {"const": 1, "description": "Leave out for format 1"},
+  "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,60}$", "description": "The folder's name"},
+  "version": {"type": "integer", "minimum": 1, "description": "Raise it when areas or points change, so old results aren't misread"},
+  "type": {"enum": ["ai-debugging", "ai-coding", "code-review", "fde-debugging", "fde-coding", "fde-evals"]},
+  "access": {"enum": ["free", "paid"]},
+  "company": {"type": "string", "minLength": 1},
+  "title": {"type": "string", "minLength": 1, "maxLength": 60},
+  "label": {"type": "string", "description": "\"Asked at X\" for a reported task, \"Interview format at X\" for a reported format, \"Practice\" for neither"},
+  "kind": {"enum": ["debug", "build"]},
+  "skills": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 4},
+  "teaser": {"type": "string", "minLength": 20, "maxLength": 140, "description": "One sentence that gives nothing away"},
+  "minutes": {"type": "integer", "minimum": 10, "maximum": 180},
+  "level": {"enum": ["full", "chat", "explain", "interviewer"], "description": "The help the learner's AI may give"},
+  "runner": {"enum": ["pytest", "django", null]},
+  "parts": {"type": "integer", "minimum": 1, "maximum": 8},
+  "failing_at_start": {"type": "integer", "minimum": 0},
+  "protected": {"type": "array", "items": {"type": "string"}},
+  "seconds_per_test": {"type": "integer", "minimum": 1},
+  "test_seconds": {"type": "integer", "minimum": 1},
+  "real_round": {"type": "string", "description": "What the real round is like, and what is made up here"},
+  "sources": {"type": "array", "items": {"type": "string", "pattern": "^https://"}},
+  "judge_note": {"type": "string"},
+  "areas": {"type": "array", "items": {"type": "object", "required": ["name", "part", "tests", "where", "cause", "fix"], "properties": {
+   "name": {"type": "string"}, "part": {"type": "integer", "minimum": 1}, "tests": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+   "where": {"type": "string"}, "cause": {"type": "string"}, "fix": {"type": "string"}}}},
+  "review": {"type": "object", "required": ["verdict", "issues"]},
+  "explain": {"type": "object", "required": ["to", "ask", "must"], "description": "FDE rounds: the message to the customer", "properties": {
+   "to": {"type": "string", "description": "Name, role"}, "ask": {"type": "string"},
+   "must": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "object", "required": ["id", "say"], "properties": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}, "say": {"type": "string"}}}}}}
+ }
+}

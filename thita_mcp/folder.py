@@ -22,6 +22,11 @@ MOST_BYTES, MOST_FILES = 200_000_000, 20_000
 LONGEST_SETUP = 600
 
 
+def home():
+    """Where Thita keeps its own files."""
+    return Path(os.environ.get("THITA_HOME", Path.home() / ".thita"))
+
+
 class RoundError(Exception):
     """Something the learner should be told, in plain words."""
 

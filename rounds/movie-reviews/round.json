@@ -10,6 +10,10 @@
   "config/settings.py"
  ],
  "kind": "debug",
+ "type": "ai-debugging",
+ "access": "free",
+ "skills": ["Web APIs", "Reading a repo"],
+ "teaser": "Six broken behaviours in a small web app. Your AI may explain, not fix.",
  "judge_note": "HackerRank, which runs Amazon's assessment, says the assistant chat can be seen by the evaluator but isn't scored, so treat this part as coaching.",
  "minutes": 60,
  "level": "explain",

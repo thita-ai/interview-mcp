@@ -53,7 +53,7 @@ with ThreadPoolExecutor(4) as pool:
     wrong = [x for xs in pool.map(right_answer, rounds) for x in xs]
 for x in wrong:
     print(x)
-assert len(rounds) == 7 and not wrong
+assert len(rounds) == 8 and not wrong
 
 # a .venv the learner built themselves: said plainly, with the way out
 folder = base / "home" / rounds[0]["id"]

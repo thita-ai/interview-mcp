@@ -943,7 +943,7 @@
     "kind": "analyse",
     "minutes": 60,
     "level": "full",
-    "free": true,
+    "free": false,
     "date": "2026-10",
     "sources": []
    },
@@ -1664,6 +1664,15 @@
  "palantir": {
   "company": "Palantir",
   "rounds": [
+   {
+    "title": "Duplicate customer risk alerts",
+    "kind": "debug",
+    "minutes": 60,
+    "level": "interviewer",
+    "free": true,
+    "date": "2026-08",
+    "sources": []
+   },
    {
     "title": "Learn a small query API",
     "kind": "learn",

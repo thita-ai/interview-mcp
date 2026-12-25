@@ -2,6 +2,8 @@
 
 A round must feel like the real one: same length, same amount of code, same kinds of problem, same rules about AI. `rounds/movie-reviews` is the example to follow. Rules that aren't obvious are explained here.
 
+[FORMAT.md](FORMAT.md) is the format itself. This page is how to write a good one for Thita.
+
 ## Folder
 
     rounds/<id>/
@@ -23,6 +25,10 @@ Test files are `test_*.py` in `tests/`, with different file names in visible and
 |---|---|
 | `id`, `company`, `title`, `label` | `title` must match `thita_mcp/companies.json` exactly. `label` is what learners see: "Asked at LinkedIn" when a report describes this task, "Interview format at Stripe" when we only know the format |
 | `kind` | `debug` or `build`. Code reviews are `debug` |
+| `type` | What the learner picks first: `ai-debugging`, `ai-coding`, `code-review`, `fde-debugging`, `fde-coding` or `fde-evals` |
+| `access` | `free` or `paid`. Paid rounds are never put in this repository |
+| `skills`, `teaser` | Up to four skills, and one sentence that gives nothing away. Both are shown in the picker |
+| `explain` | FDE rounds only: `to` (name and role), `ask` (one line) and `must`, the points a good message covers. Learners see the points only after submitting |
 | `minutes`, `level` | From `companies.json`. `level`: `full`, `chat`, `explain`, `interviewer` |
 | `runner` | `pytest`, `django`, or `null` when there is nothing to run |
 | `parts` | Number of parts |
@@ -56,7 +62,7 @@ Plain, short sentences. No hype, no em dashes. `cause` and `fix` are one or two 
 
 ## Before you say it's done
 
-    python tests/test_rounds.py <id>        # must say ok
+    python tests/test_rounds.py <id>        # must say ok. For a round outside this repo: thita-interview-mcp check <folder>
     # The coordinator checks the AI rules for your round afterwards.
 
 Then read your own round as the learner: start it with the engine in a temp folder, look only at what they get, and check that the time is right. Say honestly how long you think it takes and what you're unsure about.

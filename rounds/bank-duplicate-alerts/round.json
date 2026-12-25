@@ -1,0 +1,92 @@
+{
+ "id": "bank-duplicate-alerts",
+ "type": "fde-debugging",
+ "access": "free",
+ "company": "Palantir",
+ "title": "Duplicate customer risk alerts",
+ "label": "Asked at Palantir",
+ "teaser": "A bank's customers get the same risk alert again and again: fix code you have never seen, then tell the operations lead what happened.",
+ "skills": ["Reading a repo", "Retries", "Measuring impact"],
+ "kind": "debug",
+ "runner": "pytest",
+ "minutes": 60,
+ "level": "interviewer",
+ "parts": 2,
+ "failing_at_start": 2,
+ "protected": [
+  "riskalerts/gateway.py",
+  "data/deliveries.jsonl",
+  "data/provider_report.csv"
+ ],
+ "real_round": "Candidates report being asked, in a Palantir forward deployed engineer onsite, to debug duplicate customer risk alerts and explain the impact to a non-technical operations lead. The task and that explanation are reported; the bank, the code, the data, the two parts and the tests are our own, in Python.",
+ "sources": [],
+ "explain": {
+  "to": "Dana Okafor, head of fraud operations",
+  "ask": "Tell Dana in 3 to 5 sentences what happened with the repeated alerts and what to do now.",
+  "must": [
+   {
+    "id": "impact",
+    "say": "how many customers got repeats and how many extra messages there were (22 customers, 40 messages last week)"
+   },
+   {
+    "id": "cause",
+    "say": "in everyday words, that a payment sent to us twice was treated as two, and that a slow or failed send made us send again as if new"
+   },
+   {
+    "id": "safety",
+    "say": "that the alerts were real payments repeated, and that genuine separate payments will still each be alerted"
+   },
+   {
+    "id": "next",
+    "say": "what is fixed and what is still to do or watch, such as messages already sent, telling affected customers, or checking after release"
+   }
+  ]
+ },
+ "areas": [
+  {
+   "name": "The same transaction",
+   "part": 1,
+   "tests": [
+    "test_payment_published_again_is_told_once",
+    "TestRepublished",
+    "TestRealPayments"
+   ],
+   "where": "riskalerts/feed.py, riskalerts/alerts.py and riskalerts/history.py",
+   "cause": "The feed gives each event the queue's message id, and both the alert book and the history treat that as the payment's identity. A payment published again has a new message id, so it was alerted again and counted as another payment.",
+   "fix": "Recognise a payment by txn_id in both places, one alert per rule, and still acknowledge every message by its message_id. Never hide an alert because it reads like a recent one: two identical payments are two payments."
+  },
+  {
+   "name": "Trying again",
+   "part": 1,
+   "tests": [
+    "test_slow_provider_does_not_mean_two_texts",
+    "TestSending"
+   ],
+   "where": "riskalerts/dispatcher.py",
+   "cause": "The key sent to the provider included the attempt number, so every retry looked like a new message. A timeout after delivery, or a failed email after a good text, texted the customer again.",
+   "fix": "Keep the key the same for one alert on one channel, so the provider drops the repeat. Treating a timeout as sent would lose alerts."
+  },
+  {
+   "name": "Who was affected",
+   "part": 2,
+   "tests": [
+    "test_counts_the_messages_too_many",
+    "test_nobody_got_repeats",
+    "TestWhoWasAffected"
+   ],
+   "where": "riskalerts/report.py",
+   "cause": "Counting rows overstates the harm: failed sends never arrived, and two rules or two identical payments are not repeats.",
+   "fix": "Count delivered messages for each customer, channel, rule and transaction, taking the transaction from the queue export."
+  },
+  {
+   "name": "Last week's numbers",
+   "part": 2,
+   "tests": [
+    "TestLastWeek"
+   ],
+   "where": "riskalerts/report.py",
+   "cause": "The provider's report names the queue message, not the transaction, so repeats from republished payments vanish unless the two exports are joined.",
+   "fix": "Look each message_id up in the queue export to get its txn_id before grouping."
+  }
+ ]
+}

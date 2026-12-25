@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "thita-interview-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Timed coding interview rounds in your own editor, with your own AI held to the help each company allows"
 readme = "README.md"
 license = "AGPL-3.0-or-later AND MIT AND BSD-3-Clause"
@@ -31,4 +31,4 @@ packages = ["thita_mcp"]
 path = "hatch_build.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["thita_mcp", "rounds", "tests", "hatch_build.py", "README.md", "AUTHORING.md", "CONTRIBUTING.md", "LICENSE", "LICENSING.md"]
+include = ["thita_mcp", "rounds", "tests", "hatch_build.py", "README.md", "AUTHORING.md", "FORMAT.md", "CONTRIBUTING.md", "LICENSE", "LICENSING.md"]

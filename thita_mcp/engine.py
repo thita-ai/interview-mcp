@@ -17,25 +17,21 @@ import uuid
 import zipfile
 from pathlib import Path
 
-from . import review, watch
+from . import remote, review, watch
 from . import folder as files
-from .folder import RoundError, folder_of, overlay
+from .account import WEB as SITE
+from .folder import RoundError, folder_of, home, overlay
 from .levels import LEVELS
 from .watch import run
 
 HERE = Path(__file__).parent
 ROUNDS = Path(os.environ.get("THITA_ROUNDS") or next(p for p in (HERE / "rounds", HERE.parent / "rounds") if p.exists()))
-SITE = "https://thita.ai/interview-rounds"
 STATE_VERSION = 2
 SEVERITIES = ("blocker", "major", "minor")
 TEST_SETTINGS = ("pytest.ini", ".pytest.ini", "pytest.toml", ".pytest.toml", "pyproject.toml", "tox.ini", "setup.cfg")
 
 
 # ---- round files and saved state
-
-def home():
-    return Path(os.environ.get("THITA_HOME", Path.home() / ".thita"))
-
 
 _open = {}
 
@@ -47,7 +43,7 @@ def packed(round_id):
 def root_of(round_id):
     """The round's files. In the installed package they are packed into one file, so nobody's AI reads an answer by accident."""
     if not (ROUNDS / f"{round_id}.round").exists():
-        return ROUNDS / round_id
+        return next((p / round_id for p in (ROUNDS, *packs(), remote.place()) if (p / round_id / "round.json").exists()), ROUNDS / round_id)
     if round_id not in _open or not (_open[round_id] / "round.json").exists():
         place = home() / "unpacked"
         place.mkdir(parents=True, exist_ok=True)
@@ -64,9 +60,26 @@ def packed_spec(round_id):
     return json.loads(packed(round_id).read("round.json"))      # without unpacking twelve rounds to list them
 
 
+def packs():
+    """Folders of other people's rounds, in Thita's round format. The learner names them in THITA_PACKS."""
+    return [p for x in os.environ.get("THITA_PACKS", "").split(os.pathsep) if x.strip() and (p := Path(x.strip()).expanduser()).is_dir()]
+
+
 def all_rounds():
+    """Ours, then other people's, then paid rounds that were opened here. The first one to use a name keeps it."""
     ids = sorted({p.stem for p in ROUNDS.glob("*.round")} | {p.parent.name for p in ROUNDS.glob("*/round.json")})
-    return [packed_spec(i) if (ROUNDS / f"{i}.round").exists() else json.loads((ROUNDS / i / "round.json").read_text(encoding="utf-8")) for i in ids]
+    rows = {i: packed_spec(i) if (ROUNDS / f"{i}.round").exists() else json.loads((ROUNDS / i / "round.json").read_text(encoding="utf-8")) for i in ids}
+    for pack in packs():
+        for f in sorted(pack.glob("*/round.json")):
+            with contextlib.suppress(OSError, ValueError):
+                rows.setdefault(f.parent.name, {**json.loads(f.read_text(encoding="utf-8")), "id": f.parent.name, "access": "free", "pack": pack.name})
+    for x in remote.specs():
+        rows.setdefault(x["id"], x)
+    return list(rows.values())
+
+
+def is_remote(r):
+    return bool(r.get("remote_run"))
 
 
 def clear_old(place, seconds):
@@ -224,10 +237,10 @@ def test_command(r):
 
 
 def start(round_id, folder, level=None):
-    r = spec(round_id)
-    level = level or r["level"]
-    if level not in LEVELS:
+    from . import catalog
+    if level and level not in LEVELS:
         raise RoundError(f"Help level must be one of: {', '.join(LEVELS)}.")
+    row = catalog.find(round_id) or spec(round_id)                # an unknown name is said before anything else
 
     def none_running():
         try:
@@ -242,6 +255,11 @@ def start(round_id, folder, level=None):
             raise RoundError(f"{spec(old['round'])['title']} is still running, but its folder isn't at {old['folder']} any more. If the learner moved it, use round_moved with the new place. If they're done with it, use quit_round, then start again.")
 
     none_running()
+    if row.get("access") == "paid":
+        files.check_folder(folder)                # before thita.ai counts it as one of today's rounds
+        remote.open_round(round_id)
+    r = spec(round_id)
+    level = level or r["level"]
     wrote = {}
     try:
         dest = files.check_folder(folder)
@@ -390,7 +408,7 @@ def next_part():
     if part == r["parts"]:
         raise RoundError("This is the last part. Use submit_round when the learner is done.")
     folder = folder_of(state)
-    rows, ran = score(folder, r, part)
+    rows, ran = remote.check(folder, r, part, given(r, part)) if is_remote(r) else score(folder, r, part)
     folder_of(state)                              # the tests took a while, and the folder may have moved
     if not ran:
         raise RoundError(f"The code doesn't start, so part {part} can't be checked. The learner can run the tests to see the error.")
@@ -492,7 +510,15 @@ def nothing_yet(folder, r, part):
     return part == 1 and starts_empty(r) and not changes(folder, r)["files"]
 
 
-def submit(verdict="", anyway=False):
+def summary(state, r, changed, at):
+    """What a paid round's result page needs besides the test results."""
+    used = max(0, at - state["started"]) / 60
+    return {"minutes": int(used), "late": used > r["minutes"], "help": state["levels_used"], "attempt": state.get("attempt", 1), "lines": changed["lines"],
+            "changed_files": len(changed["files"]), "theories": [len(state["theories"]), sum(t["before_first_edit"] for t in state["theories"])],
+            "message": state.get("message")}
+
+
+def submit(verdict="", anyway=False, no_message=False):
     """Score the round, once. Asking again gives the same result back, so a lost reply loses nothing."""
     at, state = time.time(), load()
     r = spec(state["round"])
@@ -503,8 +529,16 @@ def submit(verdict="", anyway=False):
         many = isinstance(r["review"]["verdict"], list)
         raise RoundError(f"This is a code review, so ask the learner for a verdict first: {' or '.join(review.VERDICTS)}"
                          + (f", for each of the {len(r['review']['verdict'])} pull requests in order, separated by commas." if many else "."))
-    folder = folder_of(state)
-    rows, ran = score(folder, r, state["part"])
+    if r.get("explain") and not state.get("message") and not no_message:
+        from . import explain
+        raise RoundError(f"{explain.ask(r)} Say this to the learner word for word, then pass their message to message_customer. The submission hasn't been used. "
+                         "If they'd rather skip it, use submit_round with no_message set to true.")
+    folder, link, extra = folder_of(state), "", {}
+    if is_remote(r):                              # the site scores it once, so find out first whether it runs at all
+        ran = bool(run_tests(folder, r, state["part"], hidden=False))
+        rows = []
+    else:
+        rows, ran = score(folder, r, state["part"])
     folder_of(state)                              # the tests took a while, and the folder may have moved
     if not ran and not anyway and nothing_yet(folder, r, state["part"]):
         raise RoundError("There's no code to test yet, because nothing has been written since the start. The submission hasn't been used. "
@@ -513,6 +547,12 @@ def submit(verdict="", anyway=False):
         raise RoundError("The code doesn't start, so every test would fail. The submission hasn't been used. The learner can run the tests to see the error, "
                          "or submit anyway (submit_round with anyway set to true).")
     changed = changes(folder, r, state["part"])
+    if is_remote(r):
+        now = load()                              # the local tests took a while. Another chat may have moved on
+        if now["run"] != state["run"] or now["submitted"] or now["part"] != state["part"]:
+            raise RoundError("The round moved on in another chat while the tests ran. Nothing was submitted. Call submit_round again.")
+        rows, ran, link, must = remote.submit(folder, r, state["part"], summary(state, r, changed, at), given(r, state["part"]))
+        extra = {"link": link, "must": must}
 
     def finish(s):
         if s["submitted"]:
@@ -522,6 +562,7 @@ def submit(verdict="", anyway=False):
         s["submitted"] = {"at": at, "rows": rows, "ran": ran, "verdict": verdict if r.get("review") else "",
                           "review": review.score(s, r, verdict, {}) if r.get("review") and not s["findings"] else None,
                           "late": (at - s["started"]) / 60 > r["minutes"], **changed}
+        s.update(extra)
 
     state, _ = update(finish, state["run"])
     files.remove_rules(folder, state["run"])
@@ -530,6 +571,8 @@ def submit(verdict="", anyway=False):
 
 def result_link(state):
     """The full result on Thita. Everything sits after the #, which browsers never send to a server. Never includes code."""
+    if state.get("link"):
+        return state["link"]
     s, r = state["submitted"], spec(state["round"])
     data = {"v": 1, "id": r["id"], "rv": r.get("version", 1), "try": state.get("attempt", 1), "ran": s["ran"], "m": int(minutes_used(state)), "late": s["late"], "help": state["levels_used"],
             "part": state["part"], "areas": [[x["passed"], x["total"]] for x in s["rows"]], "lines": s["lines"], "files": len(s["files"]),
@@ -539,5 +582,7 @@ def result_link(state):
                           "other": sum(not c["issues"] for c in s["review"]["comments"]), "verdicts": [int(v) for v in s["review"]["right_verdicts"]]}
     if j := state.get("judged"):
         data["judge"] = {"score": j["score"], "groups": [[g["group"], g["earned"], g["points"]] for g in j["groups"]]}
+    if state.get("covered") is not None:
+        data |= {"v": 2, "explain": [int(c["covered"]) for c in state["covered"]]}
     packed = base64.urlsafe_b64encode(json.dumps(data, separators=(",", ":")).encode()).decode().rstrip("=")
     return f"{SITE}/result#{packed}"

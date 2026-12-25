@@ -1,0 +1,39 @@
+{
+ "open": false,
+ "rounds": [
+  {
+   "id": "credits-that-expire",
+   "type": "fde-coding",
+   "company": "OpenAI",
+   "title": "Credit tracking for token balances",
+   "label": "Asked at OpenAI",
+   "minutes": 60,
+   "level": "interviewer",
+   "parts": 4,
+   "access": "paid",
+   "skills": [
+    "Changing rules",
+    "Late data",
+    "Money"
+   ],
+   "teaser": "Build a customer's credit balance from nothing while finance keeps adding rules, then explain why last Tuesday's number changed."
+  },
+  {
+   "id": "support-reply-evaluator",
+   "type": "fde-evals",
+   "company": "Snorkel AI",
+   "title": "Write an evaluator and advise a client",
+   "label": "Interview format at Snorkel AI",
+   "minutes": 60,
+   "level": "full",
+   "parts": 2,
+   "access": "paid",
+   "skills": [
+    "Evals",
+    "Finding patterns",
+    "Advising a client"
+   ],
+   "teaser": "An online shop's AI answers its customers: write the check that says which replies are true, find where it fails, and advise the client."
+  }
+ ]
+}

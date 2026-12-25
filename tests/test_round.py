@@ -2,6 +2,7 @@
 import asyncio
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -63,7 +64,7 @@ async def main():
     out = dict(await asyncio.gather(*(play(*p) for p in [("untouched", None), ("tempting", "tempting"), ("solved", "solution"), ("crash", "crash")])))
     for name, text in out.items():
         print(f"--- {name}\n{text}\n")
-    rows = {n: {l.split(":")[0].strip(): l.split(":")[1].split(" of ") for l in t.splitlines() if l.startswith("  ")} for n, t in out.items()}
+    rows = {n: {m[1].strip(): (m[2], m[3]) for l in t.splitlines() if (m := re.match(r"│  (.+?)\s+[█░]+\s+(\d+) of (\d+)$", l))} for n, t in out.items()}
     full = lambda n: {a for a, (p, t) in rows[n].items() if int(p) == int(t)}
     areas = {a["name"] for a in SPEC["areas"]}
     assert areas <= full("solved") and len(full("solved")) == len(areas) + 1
